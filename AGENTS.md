@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Use TanStack Start file routes with shared presentation components; route search parameters own discovery filters so links and browser navigation reproduce results.
+- Keep the demonstration catalog and booking/publication state client-safe and session-only; this prototype intentionally has no authentication, persistent service, or payments.
+- Load Leaflet dynamically after hydration; browser-only map imports must not enter the SSR module graph.
