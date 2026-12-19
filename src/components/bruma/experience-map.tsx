@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import type * as Leaflet from 'leaflet';
+import type {} from 'leaflet.markercluster';
 import { Link } from '@tanstack/react-router';
 import { MapPin, ArrowUpRight, X, RefreshCw } from 'lucide-react';
 import { priceLabel, dateLabel, type Experience } from '@/lib/catalog';
 import 'leaflet/dist/leaflet.css';
+import 'leaflet.markercluster/dist/MarkerCluster.css';
+import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 export default function ExperienceMap({ items }: { items: Experience[] }) {
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<Leaflet.Map | null>(null);
@@ -15,16 +18,23 @@ export default function ExperienceMap({ items }: { items: Experience[] }) {
   const [tilesFailed, setTilesFailed] = useState(false);
   useEffect(() => {
     let active = true;
-    import('leaflet').then(L => {
+    import('leaflet').then(async module => {
+      const L = module.default;
+      await import('leaflet.markercluster');
       if (!active || !el.current) return;
       sdk.current = L;
       const instance = L.map(el.current, { scrollWheelZoom: true, zoomSnap: .25, wheelPxPerZoomLevel: 120 }).setView([-34.82, -54.88], 10);
       map.current = instance;
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>', maxZoom: 19 }).on('tileerror', () => setTilesFailed(true)).addTo(instance);
-      group.current = L.layerGroup().addTo(instance);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 19 }).on('tileerror', () => setTilesFailed(true)).addTo(instance);
+      const cluster = L.markerClusterGroup({ maxClusterRadius: 62, spiderfyOnMaxZoom: true, showCoverageOnHover: false, iconCreateFunction: group => L.divIcon({ className: 'bruma-cluster', html: `<span>${group.getChildCount()}</span>`, iconSize: [38, 38] }) });
+      group.current = cluster.addTo(instance);
+      const zoomControl = instance.zoomControl;
+      zoomControl.setPosition('topleft');
+      instance.getContainer().querySelector('.leaflet-control-zoom-in')?.setAttribute('aria-label', 'Acercar mapa');
+      instance.getContainer().querySelector('.leaflet-control-zoom-out')?.setAttribute('aria-label', 'Alejar mapa');
       instance.on('click', () => setSelected(null));
       setReady(true);
-    }).catch(() => setFailed(true));
+    }).catch(error => { console.error('No se pudo preparar el mapa', error); setFailed(true); });
     return () => { active = false; map.current?.remove(); map.current = null; };
   }, []);
   useEffect(() => {
@@ -33,7 +43,7 @@ export default function ExperienceMap({ items }: { items: Experience[] }) {
     group.current.clearLayers();
     setSelected(null);
     items.forEach(item => {
-      L.marker([item.lat, item.lng], { icon: L.divIcon({ className: 'price-marker', html: `<span>${priceLabel(item.price)}</span>`, iconSize: [86, 34], iconAnchor: [43, 17] }) }).on('click', () => { setSelected(item); map.current?.panTo([item.lat, item.lng]); }).addTo(group.current!);
+      L.marker([item.lat, item.lng], { title: `Ver ${item.name}`, alt: item.name, icon: L.divIcon({ className: 'price-marker', html: `<span>${priceLabel(item.price)}</span>`, iconSize: [70, 34], iconAnchor: [35, 17] }) }).on('click', () => { setSelected(item); map.current?.panTo([item.lat, item.lng]); }).addTo(group.current!);
     });
     if (items.length) map.current.fitBounds(L.latLngBounds(items.map(x => [x.lat, x.lng] as [number, number])), { padding: [65, 65], maxZoom: 13 });
   }, [items, ready]);

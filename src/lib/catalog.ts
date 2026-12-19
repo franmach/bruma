@@ -15,7 +15,7 @@ export const coordinates: Record<string, [number, number]> = {
 };
 export const destinationPhotos = [images.coast, images.village, images.sunset, images.sailing, images.coast, images.village, images.sailing, images.vineyard];
 export interface Experience {
-  id: string; name: string; venue: string; category: string; location: string; image: string; gallery: string[]; price: number; date: string; time: string; duration: string; rating: number; reviews: number; capacity: number; recurring: boolean; featured: boolean; description: string; includes: string[]; lat: number; lng: number;
+  externalUrl?: string; id: string; name: string; venue: string; category: string; location: string; image: string; gallery: string[]; price: number; date: string; time: string; duration: string; rating: number; reviews: number; capacity: number; recurring: boolean; featured: boolean; description: string; includes: string[]; lat: number; lng: number;
 }
 const records: Array<[string, string, string, string, string, keyof typeof images, number, string, string, boolean]> = [
   ['garzon', 'Entre viñedos y sabores', 'Bodega Garzón', 'Bodegas', 'Garzón', 'vineyard', 2400, '2027-01-05', '16:00', true],
