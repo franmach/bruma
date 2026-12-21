@@ -43,7 +43,7 @@ export default function ExperienceMap({ items }: { items: Experience[] }) {
     group.current.clearLayers();
     setSelected(null);
     items.forEach(item => {
-      L.marker([item.lat, item.lng], { title: `Ver ${item.name}`, alt: item.name, icon: L.divIcon({ className: 'price-marker', html: `<span>${priceLabel(item.price)}</span>`, iconSize: [70, 34], iconAnchor: [35, 17] }) }).on('click', () => { setSelected(item); map.current?.panTo([item.lat, item.lng]); }).addTo(group.current!);
+      L.marker([item.lat, item.lng], { title: `Ver ${item.name}`, alt: item.name, icon: L.divIcon({ className: 'price-marker', html: `<span>${priceLabel(item.price)}</span>`, iconSize: [70, 34], iconAnchor: [35, 17] }) }).on('add', event => { const marker = event.target as Leaflet.Marker; marker.getElement()?.setAttribute('aria-label', `Ver ${item.name}`); }).on('click', () => { setSelected(item); map.current?.panTo([item.lat, item.lng]); }).addTo(group.current!);
     });
     if (items.length) map.current.fitBounds(L.latLngBounds(items.map(x => [x.lat, x.lng] as [number, number])), { padding: [65, 65], maxZoom: 13 });
   }, [items, ready]);
