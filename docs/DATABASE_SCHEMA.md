@@ -80,7 +80,7 @@ El revisor de seguridad de Supabase deja un aviso: un usuario con sesión puede 
 
 El revisor de rendimiento sugiere índices para claves foráneas y unificar políticas. Con cientos de filas no cambia nada, así que se revisa cuando haya datos reales.
 
-Falta probar el acceso desde la app a través de la API.
+También se probó la API pública con la clave publicable, como lo haría un visitante: lee localidades, categorías y la búsqueda por fecha. Recibe un rechazo al leer códigos QR, métricas o administradores, y al intentar crear, modificar o borrar. Falta conectar la app.
 
 ## SQL
 
