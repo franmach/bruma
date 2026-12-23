@@ -179,3 +179,13 @@ El permiso se controla en tres lugares: la ruta (comodidad), la función de serv
 - Si la base no responde, la portada sigue visible, la búsqueda avisa y la ficha responde 500. Un 404 haría que los buscadores borren la página.
 - El precio se filtra por nivel, porque hay precios en pesos y en dólares.
 - Mientras una ficha no tenga foto con permiso, se muestra el ícono de su categoría. Una imagen ilustrativa parecería una foto del lugar.
+
+## Fotos
+
+Se guardan en Supabase Storage, en el espacio `fotos`. Cualquiera puede ver una foto con su dirección, pero solo un administrador puede subirla o borrarla.
+
+1. El navegador la achica a 1600 px como máximo y la convierte a JPEG (`src/lib/photos.ts`). Así pesa menos y pierde los datos ocultos, como el lugar donde se sacó.
+2. La función `uploadPhoto` (`src/lib/admin-photos.ts`) comprueba permiso, tamaño y que el contenido sea un JPEG.
+3. `experience_photos` guarda la dirección, la descripción y quién la autorizó. Ese crédito es obligatorio y se muestra en la ficha.
+
+Cada ficha admite 8 fotos. La primera es la portada.

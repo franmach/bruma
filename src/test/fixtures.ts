@@ -20,6 +20,7 @@ export const experience = (changes: Partial<Experience> = {}): Experience => ({
   lat: -34.84,
   lng: -54.63,
   approximate: false,
+  photos: [],
   dates: [
     { date: "2027-01-05", time: "17:00" },
     { date: "2027-01-07", time: "17:00" },

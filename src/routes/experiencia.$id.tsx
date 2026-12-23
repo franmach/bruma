@@ -27,7 +27,7 @@ import {
 } from "@/lib/catalog";
 import { getListings, listingsStaleTime } from "@/lib/public-listings";
 import { useSession } from "@/components/bruma/session";
-import { CategoryVisual } from "@/components/bruma/category-visual";
+import { ExperienceVisual } from "@/components/bruma/experience-visual";
 import { ExperienceCard } from "@/components/bruma/experience-card";
 const ExperienceMap = lazy(() => import("@/components/bruma/experience-map"));
 export const Route = createFileRoute("/experiencia/$id")({
@@ -59,6 +59,7 @@ export const Route = createFileRoute("/experiencia/$id")({
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
+        ...(item?.photos[0] ? [{ property: "og:image", content: item.photos[0].url }] : []),
       ],
     };
   },
@@ -127,9 +128,21 @@ function Detail() {
           </button>
         </div>
       </div>
-      <div className="detail-visual">
-        <CategoryVisual category={item.category} />
-      </div>
+      {item.photos.length > 0 ? (
+        // Se desliza con el dedo. tabIndex permite recorrerlas también con el teclado.
+        <div className="detail-photos" role="region" aria-label="Fotos" tabIndex={0}>
+          {item.photos.map((photo, i) => (
+            <figure key={photo.url}>
+              <img src={photo.url} alt={photo.alt} loading={i ? "lazy" : "eager"} />
+              <figcaption>Foto: {photo.credit}</figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <div className="detail-visual">
+          <ExperienceVisual item={item} />
+        </div>
+      )}
       <div className="detail-body">
         <div className="detail-information">
           <div className="experience-facts">

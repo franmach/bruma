@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { z } from "zod";
 import { ListingEditor } from "@/components/bruma/listing-editor";
+import { PhotoEditor } from "@/components/bruma/photo-editor";
 import { getListingEditor } from "@/lib/admin";
 import { emptyListing } from "@/lib/listing";
 
@@ -18,13 +19,18 @@ export const Route = createFileRoute("/admin/ficha/$id")({
 });
 
 function ListingPage() {
-  const data = Route.useLoaderData();
+  const { photos, ...data } = Route.useLoaderData();
   return (
     <>
       <Link to="/admin" className="text-button">
         Volver a las fichas
       </Link>
       <ListingEditor key={JSON.stringify(data.listing)} {...data} />
+      {data.listing.id ? (
+        <PhotoEditor experienceId={data.listing.id} photos={photos} />
+      ) : (
+        <p className="admin-note">Guardá la ficha para poder agregarle fotos.</p>
+      )}
     </>
   );
 }

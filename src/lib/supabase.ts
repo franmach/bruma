@@ -9,6 +9,10 @@ const publishableKey: string =
   import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"] ??
   "sb_publishable_6vhAB1waHdA-xXCG-cpzWg_AwjYawf6";
 
+export const photoBucket = "fotos";
+/** Dirección pública de una foto guardada en Supabase Storage. */
+export const photoUrl = (path: string) => `${url}/storage/v1/object/public/${photoBucket}/${path}`;
+
 /** Cliente para leer datos públicos, con los permisos de un visitante sin sesión. */
 export function createPublicClient() {
   return createClient(url, publishableKey, {
