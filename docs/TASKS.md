@@ -8,7 +8,6 @@ Una tarea pasa a "Hecho" solo cuando se comprobó. Los códigos P remiten a los 
 
 | Id | Tarea | Destraba |
 |---|---|---|
-| T1 | Crear la cuenta y el proyecto `bruma-dev` en Supabase | T14 |
 | T2 | Conseguir autorización escrita del primer hotel para colocar los QR | Piloto |
 | T3 | Confirmar con el hotel cantidad de habitaciones e idiomas de los huéspedes | R11 y metas del piloto |
 | T4 | Elegir y registrar el dominio | Imprimir los QR |
@@ -17,10 +16,7 @@ Una tarea pasa a "Hecho" solo cuando se comprobó. Los códigos P remiten a los 
 
 | Id | Tarea | Resuelve |
 |---|---|---|
-| T10 | Formatear el código en un commit aparte | P13, lint |
-| T11 | Excluir eventos pasados | P3, R2 |
-| T12 | Corregir el tope de precio y la búsqueda sin tildes | P5, P6 |
-| T13 | Tolerar parámetros inválidos y responder 404 en fichas inexistentes | P4, P7 |
+| T12 | Corregir el tope de precio y la búsqueda sin tildes. La hace Francisco, con apoyo | P5, P6 |
 | T14 | Crear y aplicar la primera migración, y repetir las pruebas de permisos | D4 |
 | T15 | Leer las localidades desde la base | R1 |
 
@@ -55,3 +51,7 @@ Una tarea pasa a "Hecho" solo cuando se comprobó. Los códigos P remiten a los 
 |---|---|---|
 | T0 | Auditoría del prototipo | Código leído, 15 pruebas, tipos, lint, build y recorrido en navegador |
 | T0b | Diseño del esquema | Ejecutado con pruebas de fechas y permisos en PostgreSQL embebido |
+| T1 | Crear el proyecto en Supabase | Lo informó Francisco. Falta verificar el acceso |
+| T10 | Formatear el código en un commit aparte (P13) | Lint sin errores, mismas pruebas y build |
+| T11 | Excluir eventos pasados (P3, R2) | Prueba que fallaba y ahora pasa, y recorrido en navegador |
+| T13 | Tolerar parámetros inválidos y responder 404 (P4, P7) | Ídem. `?max=abc` responde 200 y una ficha falsa, 404 |
