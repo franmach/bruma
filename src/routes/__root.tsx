@@ -85,10 +85,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Bruma · El este, a tu ritmo" },
-      { name: "description", content: "Descubrí experiencias, gastronomía y eventos en Maldonado, Uruguay." },
+      {
+        name: "description",
+        content: "Descubrí experiencias, gastronomía y eventos en Maldonado, Uruguay.",
+      },
       { name: "author", content: "Bruma" },
       { property: "og:title", content: "Bruma · El este, a tu ritmo" },
-      { property: "og:description", content: "Descubrí experiencias, gastronomía y eventos en Maldonado, Uruguay." },
+      {
+        property: "og:description",
+        content: "Descubrí experiencias, gastronomía y eventos en Maldonado, Uruguay.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -100,7 +106,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -128,7 +137,12 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SessionProvider><Header /><Outlet /><Footer /><Toaster position="bottom-center" /></SessionProvider>
+      <SessionProvider>
+        <Header />
+        <Outlet />
+        <Footer />
+        <Toaster position="bottom-center" />
+      </SessionProvider>
     </QueryClientProvider>
   );
 }

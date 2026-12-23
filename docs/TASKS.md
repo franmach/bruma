@@ -1,0 +1,57 @@
+# Tareas
+
+_Actualizado: 23 de diciembre de 2026_
+
+Una tarea pasa a "Hecho" solo cuando se comprobó. Los códigos P remiten a los [problemas de la auditoría](TECHNICAL_ARCHITECTURE.md#problemas-encontrados), y los R a los [requisitos](PRODUCT_REQUIREMENTS.md#alcance).
+
+## Bloqueado: depende de Francisco
+
+| Id | Tarea | Destraba |
+|---|---|---|
+| T2 | Conseguir autorización escrita del primer hotel para colocar los QR. Alcanza con recepción para empezar | Piloto |
+| T3 | Confirmar con el hotel cantidad de habitaciones e idiomas de los huéspedes | R11 y metas del piloto |
+| T4 | Elegir y registrar el dominio | Imprimir los QR |
+
+## Siguiente: primera sesión
+
+| Id | Tarea | Resuelve |
+|---|---|---|
+| T12 | Corregir el tope de precio y la búsqueda sin tildes. La hace Francisco, con apoyo | P5, P6 |
+| T14 | Crear y aplicar la primera migración, y repetir las pruebas de permisos | D4 |
+| T15 | Leer las localidades desde la base | R1 |
+
+## Después
+
+| Id | Tarea | Resuelve |
+|---|---|---|
+| T20 | Rediseñar los filtros en el teléfono | P2, R10 |
+| T21 | Leer experiencias, fotos y fechas desde la base | R1, R3 |
+| T22 | Quitar el catálogo ficticio, los puntajes y la reserva simulada | P1, P11 |
+| T23 | Inicio de sesión y panel interno | R8 |
+| T24 | Guardar favoritos en el teléfono | R7 |
+| T25 | Pasar el mapa a MapLibre y corregir los grupos | P9, P12, R5 |
+| T26 | Llevar las fotos a Supabase Storage | P8 |
+| T27 | Rutas `/q/:codigo` y `/ir/:id`, y métricas | R4, R6, R9 |
+| T28 | Calcular distancias desde el hotel o la localidad elegida | P10 |
+| T29 | Interfaz en inglés | R11 |
+| T30 | Sitemap, imágenes al compartir y datos estructurados de eventos | SEO |
+| T31 | Desplegar en Cloudflare con el dominio | Piloto |
+| T32 | Corregir el README y las reglas del proyecto en `AGENTS.md` | P14, D5 |
+
+## En paralelo, sin código
+
+| Id | Tarea |
+|---|---|
+| T40 | Armar la planilla de 30 fichas reales, sobre todo bodegas, cabalgatas, náutica y clases, con fuente, fecha de verificación y permiso de fotos |
+| T41 | Averiguar la inscripción ante la URCDP antes de guardar datos personales |
+
+## Hecho
+
+| Id | Tarea | Cómo se comprobó |
+|---|---|---|
+| T0 | Auditoría del prototipo | Código leído, 15 pruebas, tipos, lint, build y recorrido en navegador |
+| T0b | Diseño del esquema | Ejecutado con pruebas de fechas y permisos en PostgreSQL embebido |
+| T1 | Crear el proyecto en Supabase | `bruma-dev`, activo en São Paulo y sin tablas, visto por el conector |
+| T10 | Formatear el código en un commit aparte (P13) | Lint sin errores, mismas pruebas y build |
+| T11 | Excluir eventos pasados (P3, R2) | Prueba que fallaba y ahora pasa, y recorrido en navegador |
+| T13 | Tolerar parámetros inválidos y responder 404 (P4, P7) | Ídem. `?max=abc` responde 200 y una ficha falsa, 404 |
