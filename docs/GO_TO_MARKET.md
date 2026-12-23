@@ -8,14 +8,14 @@ Versión 1, 23 de diciembre de 2026. Complementa a [BUSINESS_PLAN.md](BUSINESS_P
 
 Lo que sí conviene hacer en enero y febrero es un piloto pequeño con oferta real. Si se pierde esta ventana, los próximos datos de temporada alta llegan un año después.
 
-| Etapa            | Fechas                               | Objetivo                                         | Condición para avanzar                         |
-| ---------------- | ------------------------------------ | ------------------------------------------------ | ---------------------------------------------- |
-| 0. Escuchar      | 24/12/2026 al 10/01/2027             | Registrar qué preguntan los huéspedes            | 100 preguntas anotadas                         |
-| 1. Piloto        | 11/01 al 28/02/2027                  | 25 experiencias reales, 1 o 2 hoteles            | 10 % de escaneo y 15 % de toques en "Reservar" |
-| 2. Beta          | 20 al 28/03/2027 (Semana de Turismo) | Probar el producto con carga de establecimientos | 10 establecimientos publican                   |
-| 3. Incorporación | Abril a octubre de 2027              | Llegar a 60 establecimientos y 4 hoteles         | 80 % de las fichas revisadas en 30 días        |
-| 4. Lanzamiento   | 1/11/2027                            | Temporada 2027-28 completa, gratuita             | Informe de resultados en abril de 2028         |
-| 5. Primer cobro  | Desde junio de 2028                  | Preventa del plan de temporada                   | 15 de cada 100 aceptan                         |
+| Etapa            | Fechas                               | Objetivo                                                      | Condición para avanzar                         |
+| ---------------- | ------------------------------------ | ------------------------------------------------------------- | ---------------------------------------------- |
+| 0. Escuchar      | 24/12/2026 al 31/01/2027             | Registrar qué preguntan los huéspedes                         | 100 preguntas anotadas                         |
+| 1. Piloto        | 1 al 28/02/2027                      | 30 experiencias reales, 1 hotel, antes de Carnaval (8 y 9/02) | 10 % de escaneo y 15 % de toques en "Reservar" |
+| 2. Beta          | 20 al 28/03/2027 (Semana de Turismo) | Probar el producto con carga de establecimientos              | 10 establecimientos publican                   |
+| 3. Incorporación | Abril a octubre de 2027              | Llegar a 60 establecimientos y 4 hoteles                      | 80 % de las fichas revisadas en 30 días        |
+| 4. Lanzamiento   | 1/11/2027                            | Temporada 2027-28 completa, gratuita                          | Informe de resultados en abril de 2028         |
+| 5. Primer cobro  | Desde junio de 2028                  | Preventa del plan de temporada                                | 15 de cada 100 aceptan                         |
 
 Las fechas de la etapa 2 dependen de que el MVP esté listo. Si no llega, la beta pasa a las vacaciones de julio y la etapa 4 se mantiene.
 
@@ -29,11 +29,11 @@ Un catálogo chico y completo sirve más que uno grande con huecos. Para cualqui
 
 | Categoría                                    | Meta del piloto | Meta al lanzamiento |
 | -------------------------------------------- | --------------- | ------------------- |
-| Bodegas y olivares                           | 6               | 12                  |
-| Actividades al aire libre, náuticas y clases | 9               | 22                  |
+| Bodegas y olivares                           | 7               | 12                  |
+| Actividades al aire libre, náuticas y clases | 12              | 22                  |
 | Restaurantes con una propuesta especial      | 4               | 12                  |
 | Cultura                                      | 4               | 9                   |
-| Eventos seleccionados                        | 2               | 5 organizadores     |
+| Eventos seleccionados                        | 3               | 5 organizadores     |
 
 De los restaurantes interesa la propuesta especial (una noche de fuegos, una degustación, música en vivo). Las mesas comunes ya las resuelve Meitre.
 
@@ -237,7 +237,7 @@ Reglas para todos:
 >
 > En recepción se repite una pregunta: "¿qué podemos hacer hoy?". Estoy creando Bruma para responderla con oferta real, ordenada por fecha y cercanía.
 >
-> Les propongo un piloto de seis semanas:
+> Les propongo un piloto de cuatro semanas:
 >
 > - Un QR propio que abre Bruma con la ubicación del hotel.
 > - El material impreso, sin costo.
@@ -325,24 +325,24 @@ El material de los hoteles se cuenta aparte, a US$ 60 por hotel.
 | ----------------------- | -------------------------------------------- | --------------- |
 | Escaneo                 | Escaneos únicos ÷ estadías del hotel         | 10 %            |
 | Intención               | Usuarios que tocan "Reservar" ÷ usuarios     | 15 %            |
-| Solicitudes             | Solicitudes de reserva ÷ usuarios            | 3 %             |
+| Consultas               | Consultas por WhatsApp con código ÷ usuarios | 3 %             |
 | Búsquedas sin resultado | Búsquedas con cero opciones ÷ total          | Menos de 10 %   |
 | Catálogo vigente        | Fichas revisadas en 30 días ÷ fichas         | 90 %            |
 | Respuesta comercial     | Establecimientos que responden ÷ contactados | 40 %            |
 
-La métrica principal es la cantidad de **solicitudes confirmadas por semana**. Mientras Bruma solo tenga enlaces externos se usan los toques en "Reservar", sin presentarlos como reservas, porque lo que pasa después del enlace no se ve. Los seguidores de Instagram no son una métrica de avance.
+La métrica principal del piloto es la cantidad de **toques en "Reservar" y consultas por WhatsApp por semana**. No se presentan como reservas, porque Bruma no ve lo que pasa después del enlace. Cuando existan solicitudes propias, la métrica pasa a ser solicitudes confirmadas. Los seguidores de Instagram no son una métrica de avance.
 
 Con pocas estadías los porcentajes varían mucho. Para leer el escaneo hacen falta al menos 200 estadías; con menos, usarlo solo como orientación.
 
 ## 9. Próximas dos semanas
 
-| Fecha          | Tarea                                                                                       | Resultado                           |
-| -------------- | ------------------------------------------------------------------------------------------- | ----------------------------------- |
-| Desde el 24/12 | Anotar cada pregunta de huéspedes: fecha, tema, zona, idioma y si se resolvió. Sin nombres. | Planilla con 100 preguntas al 10/01 |
-| 28 al 30/12    | Pedir al hotel la reunión para el piloto                                                    | Fecha confirmada                    |
-| 2 al 6/01      | Elegir las 25 experiencias según las preguntas                                              | Lista con contacto confirmado       |
-| 4 al 8/01      | Contactar a los primeros 10: bodegas y actividades                                          | 5 respuestas                        |
-| 7 al 10/01     | Definir con desarrollo cómo publicar el piloto con datos reales                             | Enlace listo para el 11/01          |
+| Fecha          | Tarea                                                                                       | Resultado                                  |
+| -------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| Desde el 24/12 | Anotar cada pregunta de huéspedes: fecha, tema, zona, idioma y si se resolvió. Sin nombres. | Planilla con 100 preguntas al 10/01        |
+| 28 al 30/12    | Pedir al hotel la reunión para el piloto                                                    | Fecha confirmada                           |
+| 2 al 6/01      | Elegir las 30 experiencias según las preguntas                                              | Lista con contacto confirmado              |
+| 4 al 8/01      | Contactar a los primeros 10: bodegas y actividades                                          | 5 respuestas                               |
+| 7 al 10/01     | Cargar las primeras 10 fichas aprobadas según el plan de desarrollo                         | 10 fichas listas para el piloto de febrero |
 
 Si el hotel no autoriza el QR, el piloto se hace con un enlace propio en Instagram y con los establecimientos. Se pierde la medición de escaneo, pero no la de interés.
 

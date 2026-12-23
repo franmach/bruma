@@ -131,7 +131,7 @@ La Ley 18.331 obliga a inscribir las bases de datos [20]. Bruma tendrá datos de
 
 ## 6. Costos
 
-La arquitectura definitiva se define en `TECHNICAL_ARCHITECTURE.md`. Hasta entonces, los costos técnicos son una estimación basada en el prototipo actual y en precios públicos.
+La arquitectura propuesta está en `TECHNICAL_ARCHITECTURE.md`. Estima US$ 30 por mes para el piloto y el lanzamiento (Supabase Pro y Cloudflare Workers) y entre US$ 60 y 80 más excedentes en crecimiento, sin dominio ni impuestos. Este plan usa valores más altos porque agrega Lovable Pro mientras se siga usando, el dominio y un margen para excedentes.
 
 ### Precios de proveedores
 
@@ -244,15 +244,15 @@ La necesidad de caja va de US$ 18.000 a US$ 22.000 en tres años en los escenari
 
 ## 8. Qué validar y cuándo parar
 
-| Supuesto                            | Cómo medirlo                               | Fecha      | Señal para seguir                                     | Si no se cumple                                                              |
-| ----------------------------------- | ------------------------------------------ | ---------- | ----------------------------------------------------- | ---------------------------------------------------------------------------- |
-| El huésped usa el QR                | Escaneos ÷ estadías                        | 28/02/2027 | 10 % o más; con menos de 3 % hay que revisar el canal | Cambiar ubicación y texto; probar un enlace por WhatsApp antes de la llegada |
-| Quiere reservar                     | Toques en "Reservar" ÷ usuarios            | 28/02/2027 | 15 % o más                                            | Revisar catálogo y fichas                                                    |
-| Quiere que Bruma gestione el pedido | Solicitudes enviadas ÷ usuarios            | 28/02/2027 | 3 % o más                                             | Mantener solo enlaces externos                                               |
-| El toque termina en reserva         | Consultar a 5 proveedores o usar un código | 31/03/2027 | 10 % o más                                            | No plantear comisión                                                         |
-| Los establecimientos publican solos | Fichas publicadas sin ayuda ÷ altas        | 31/10/2027 | 50 % o más                                            | Simplificar la carga                                                         |
-| Mantienen la información al día     | Fichas revisadas en 30 días                | 31/12/2027 | 80 % o más                                            | Recordatorio automático y baja de fichas viejas                              |
-| Pagarían un plan                    | Preventa del plan 2028-29                  | 30/06/2028 | 15 de 100                                             | Replantear el modelo antes de seguir gastando                                |
+| Supuesto                            | Cómo medirlo                                 | Fecha      | Señal para seguir                                     | Si no se cumple                                                              |
+| ----------------------------------- | -------------------------------------------- | ---------- | ----------------------------------------------------- | ---------------------------------------------------------------------------- |
+| El huésped usa el QR                | Escaneos ÷ estadías                          | 28/02/2027 | 10 % o más; con menos de 3 % hay que revisar el canal | Cambiar ubicación y texto; probar un enlace por WhatsApp antes de la llegada |
+| Quiere reservar                     | Toques en "Reservar" ÷ usuarios              | 28/02/2027 | 15 % o más                                            | Revisar catálogo y fichas                                                    |
+| Inicia una consulta                 | Consultas por WhatsApp con código ÷ usuarios | 28/02/2027 | 3 % o más                                             | No construir solicitudes propias todavía                                     |
+| El toque termina en reserva         | Consultar a 5 proveedores o usar un código   | 31/03/2027 | 10 % o más                                            | No plantear comisión                                                         |
+| Los establecimientos publican solos | Fichas publicadas sin ayuda ÷ altas          | 31/10/2027 | 50 % o más                                            | Simplificar la carga                                                         |
+| Mantienen la información al día     | Fichas revisadas en 30 días                  | 31/12/2027 | 80 % o más                                            | Recordatorio automático y baja de fichas viejas                              |
+| Pagarían un plan                    | Preventa del plan 2028-29                    | 30/06/2028 | 15 de 100                                             | Replantear el modelo antes de seguir gastando                                |
 
 **Regla de corte:** si al 30/06/2028 menos de 5 de cada 100 establecimientos activos aceptan pagar, no invertir en una tercera temporada con este modelo.
 
