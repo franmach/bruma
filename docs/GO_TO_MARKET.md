@@ -6,12 +6,12 @@ Versión 1, 23 de diciembre de 2026. Complementa a [BUSINESS_PLAN.md](BUSINESS_P
 
 **No lanzar Bruma al público esta temporada.** El prototipo tiene experiencias, precios, puntajes y disponibilidad ficticios, y la temporada ya empezó. Un huésped que escanee un QR y encuentre una cabalgata inventada perjudica a Bruma y al hotel.
 
-Lo que sí conviene hacer en enero y febrero es un piloto pequeño con oferta real. Si se pierde esta ventana, los próximos datos de temporada alta llegan un año después.
+Lo que sí conviene hacer en febrero es un piloto pequeño con oferta real. Si se pierde esta ventana, los próximos datos de temporada alta llegan un año después.
 
 | Etapa            | Fechas                               | Objetivo                                                      | Condición para avanzar                         |
 | ---------------- | ------------------------------------ | ------------------------------------------------------------- | ---------------------------------------------- |
 | 0. Escuchar      | 24/12/2026 al 31/01/2027             | Registrar qué preguntan los huéspedes                         | 100 preguntas anotadas                         |
-| 1. Piloto        | 1 al 28/02/2027                      | 30 experiencias reales, 1 hotel, antes de Carnaval (8 y 9/02) | 10 % de escaneo y 15 % de toques en "Reservar" |
+| 1. Piloto        | 1 al 28/02/2027                      | 30 experiencias reales, 1 hotel, antes de Carnaval (8 y 9/02) | 10 % de escaneo y 10 % de toques en "Reservar" |
 | 2. Beta          | 20 al 28/03/2027 (Semana de Turismo) | Probar el producto con carga de establecimientos              | 10 establecimientos publican                   |
 | 3. Incorporación | Abril a octubre de 2027              | Llegar a 60 establecimientos y 4 hoteles                      | 80 % de las fichas revisadas en 30 días        |
 | 4. Lanzamiento   | 1/11/2027                            | Temporada 2027-28 completa, gratuita                          | Informe de resultados en abril de 2028         |
@@ -324,7 +324,7 @@ El material de los hoteles se cuenta aparte, a US$ 60 por hotel.
 | Métrica                 | Cálculo                                      | Meta del piloto |
 | ----------------------- | -------------------------------------------- | --------------- |
 | Escaneo                 | Escaneos únicos ÷ estadías del hotel         | 10 %            |
-| Intención               | Usuarios que tocan "Reservar" ÷ usuarios     | 15 %            |
+| Intención               | Usuarios que tocan "Reservar" ÷ usuarios     | 10 %            |
 | Consultas               | Consultas por WhatsApp con código ÷ usuarios | 3 %             |
 | Búsquedas sin resultado | Búsquedas con cero opciones ÷ total          | Menos de 10 %   |
 | Catálogo vigente        | Fichas revisadas en 30 días ÷ fichas         | 90 %            |
