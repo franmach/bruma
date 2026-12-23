@@ -254,6 +254,8 @@ La necesidad de caja va de US$ 18.000 a US$ 22.000 en tres años en los escenari
 | Mantienen la información al día     | Fichas revisadas en 30 días                  | 31/12/2027 | 80 % o más                                            | Recordatorio automático y baja de fichas viejas                              |
 | Pagarían un plan                    | Preventa del plan 2028-29                    | 30/06/2028 | 15 de 100                                             | Replantear el modelo antes de seguir gastando                                |
 
+Si el QR del piloto queda solo en recepción, la meta de escaneo no se aplica. El método para ese caso está en [GO_TO_MARKET.md](GO_TO_MARKET.md#3-hoteles), y el supuesto de escaneo en habitaciones queda sin validar.
+
 **Regla de corte:** si al 30/06/2028 menos de 5 de cada 100 establecimientos activos aceptan pagar, no invertir en una tercera temporada con este modelo.
 
 ## 9. Riesgos principales

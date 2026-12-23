@@ -64,6 +64,14 @@ Los datos disponibles son limitados. Un estudio de 7,4 millones de escaneos en 5
 4. **Dar a recepción un enlace para enviar por WhatsApp.** Puede rendir más que el papel.
 5. **Mostrar resultados sin pedir registro** ni aviso previo a pantalla completa.
 
+**Si solo se permite en recepción.** El piloto sirve igual, pero mide otra cosa: qué pasa cuando alguien pregunta y el personal ofrece el código. Hacen falta tres cambios:
+
+- Anotar cuántos huéspedes preguntan qué hacer y calcular escaneos ÷ preguntas. El escaneo sobre estadías se registra, pero no se compara con la meta del 10 %, que supone QR en habitaciones.
+- Colocar el código donde se vea sin preguntar (mostrador y zona de espera) y con `p=recepcion`.
+- No proyectar el resultado a otros hoteles. Depende de quién atiende y de cuánto lo recomienda.
+
+La recepción también es un espacio del hotel, así que hace falta la misma autorización por escrito.
+
 Texto para la tarjeta:
 
 > **ES** ¿Qué hacer hoy en José Ignacio? Bodegas, cabalgatas, música y más, por fecha.
@@ -239,7 +247,7 @@ Reglas para todos:
 >
 > Les propongo un piloto de cuatro semanas:
 >
-> - Un QR propio que abre Bruma con la ubicación del hotel.
+> - Un QR propio que abre Bruma con la ubicación del hotel, en recepción y, si les parece bien, en las habitaciones.
 > - El material impreso, sin costo.
 > - Un informe al terminar: escaneos, qué buscaron y qué experiencias les interesaron, sin datos personales.
 >
