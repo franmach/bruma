@@ -39,6 +39,8 @@ Conviene fijarlo antes de ver los números, para no interpretarlos a favor. Son 
 | Consultas que el establecimiento confirma haber concretado | Alguna, en al menos 3 establecimientos | Ninguna |
 | Tiempo semanal para mantener el catálogo | Menos de 4 horas | Más de 8 |
 
+**Si el QR queda solo en recepción**, la primera medida cambia, porque no todos los huéspedes pasan por ahí ni lo ven igual. En ese caso se cuentan los escaneos por semana contra los check-in de esa semana. Con menos exposición, un número bajo no alcanza para descartar la idea: antes hay que probar otra ubicación. Cada lugar lleva su propio código, así que las habitaciones se pueden sumar después y comparar.
+
 Si no se cumple, se revisa el producto antes de construir la etapa 6.
 
 ## Primera sesión de desarrollo

@@ -8,7 +8,7 @@ Una tarea pasa a "Hecho" solo cuando se comprobó. Los códigos P remiten a los 
 
 | Id | Tarea | Destraba |
 |---|---|---|
-| T2 | Conseguir autorización escrita del primer hotel para colocar los QR | Piloto |
+| T2 | Conseguir autorización escrita del primer hotel para colocar los QR. Alcanza con recepción para empezar | Piloto |
 | T3 | Confirmar con el hotel cantidad de habitaciones e idiomas de los huéspedes | R11 y metas del piloto |
 | T4 | Elegir y registrar el dominio | Imprimir los QR |
 
