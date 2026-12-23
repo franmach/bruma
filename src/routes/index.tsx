@@ -14,7 +14,7 @@ import {
   Compass,
 } from "lucide-react";
 import { useRef } from "react";
-import { images, locations, destinationPhotos } from "@/lib/catalog";
+import { images, locations, destinationPhotos, upcomingExperiences } from "@/lib/catalog";
 import { SearchBar } from "@/components/bruma/search-bar";
 import { ExperienceCard } from "@/components/bruma/experience-card";
 import { useSession } from "@/components/bruma/session";
@@ -48,7 +48,8 @@ const shortcuts = [
   { name: "Bienestar", category: "Bienestar", icon: Sparkles },
 ];
 function Home() {
-  const { items } = useSession();
+  const session = useSession();
+  const items = upcomingExperiences(session.items);
   const rail = useRef<HTMLDivElement>(null);
   const upcoming = items
     .filter((e) => !e.recurring)

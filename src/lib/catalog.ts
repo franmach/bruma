@@ -346,19 +346,35 @@ export const experiences: Experience[] = records.map((r, i) => {
     lng: center[1] + ((i % 4) - 1) * 0.009,
   };
 });
+// La URL la puede escribir cualquiera. Con .catch(undefined), un valor inválido se ignora
+// en lugar de romper la página.
 export const searchSchema = z.object({
-  location: z.string().optional(),
-  category: z.string().optional(),
-  date: z.string().optional(),
-  max: z.number().optional(),
-  sort: z.string().optional(),
-  view: z.string().optional(),
-  saved: z.boolean().optional(),
-  q: z.string().optional(),
+  location: z.string().optional().catch(undefined),
+  category: z.string().optional().catch(undefined),
+  date: z.iso.date().optional().catch(undefined),
+  max: z.number().optional().catch(undefined),
+  sort: z.string().optional().catch(undefined),
+  view: z.string().optional().catch(undefined),
+  saved: z.boolean().optional().catch(undefined),
+  q: z.string().optional().catch(undefined),
 });
 export type DiscoveryFilters = z.infer<typeof searchSchema>;
+const season = { from: "2026-12-18", until: "2027-03-31" };
 export function availableOn(e: Experience, date: string) {
-  return !date || (e.recurring && date >= "2026-12-18" && date <= "2027-03-31") || e.date === date;
+  return !date || (e.recurring && date >= season.from && date <= season.until) || e.date === date;
+}
+/** Fecha de hoy en Uruguay, como "2026-12-23". El servidor corre en UTC, tres horas adelantado. */
+export function todayInUruguay(now = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Montevideo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
+/** Quita lo que ya pasó. Las fechas "AAAA-MM-DD" se pueden comparar como texto. */
+export function upcomingExperiences(items: Experience[], today = todayInUruguay()) {
+  return items.filter((e) => (e.recurring ? season.until : e.date) >= today);
 }
 export function filterExperiences(
   items: Experience[],

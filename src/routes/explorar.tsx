@@ -1,7 +1,13 @@
 import { createFileRoute, ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense, useMemo } from "react";
 import { LayoutGrid, Map, SlidersHorizontal, X, Search, Heart, MapPin } from "lucide-react";
-import { searchSchema, locations, categories, filterExperiences } from "@/lib/catalog";
+import {
+  searchSchema,
+  locations,
+  categories,
+  filterExperiences,
+  upcomingExperiences,
+} from "@/lib/catalog";
 import { ExperienceCard } from "@/components/bruma/experience-card";
 import { DatePicker } from "@/components/bruma/search-bar";
 import { useSession } from "@/components/bruma/session";
@@ -30,7 +36,8 @@ export const Route = createFileRoute("/explorar")({
 function Explore() {
   const filters = Route.useSearch();
   const navigate = Route.useNavigate();
-  const { items, favorites } = useSession();
+  const { items: allItems, favorites } = useSession();
+  const items = useMemo(() => upcomingExperiences(allItems), [allItems]);
   const results = useMemo(
     () => filterExperiences(items, filters, favorites),
     [items, filters, favorites],

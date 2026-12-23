@@ -1,4 +1,4 @@
-import { createFileRoute, Link, ClientOnly } from "@tanstack/react-router";
+import { createFileRoute, Link, ClientOnly, notFound } from "@tanstack/react-router";
 import { useState, lazy, Suspense, useMemo } from "react";
 import {
   MapPin,
@@ -27,6 +27,8 @@ import {
   bookingTotal,
   dateLabel,
   priceLabel,
+  todayInUruguay,
+  upcomingExperiences,
   type Experience,
 } from "@/lib/catalog";
 import { useSession } from "@/components/bruma/session";
@@ -35,6 +37,13 @@ import { ExperienceCard } from "@/components/bruma/experience-card";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 const ExperienceMap = lazy(() => import("@/components/bruma/experience-map"));
 export const Route = createFileRoute("/experiencia/$id")({
+  // notFound() hace que el servidor responda 404. Las publicaciones de prueba ("demo-…") solo
+  // existen en el navegador de quien las creó, así que el servidor no puede saber si son válidas.
+  loader: ({ params }) => {
+    if (!params.id.startsWith("demo-") && !experiences.some((x) => x.id === params.id)) {
+      throw notFound();
+    }
+  },
   head: ({ params }) => {
     const item = experiences.find((x) => x.id === params.id);
     const title = item ? `${item.name} · Bruma` : "Descubrí una experiencia · Bruma";
@@ -53,7 +62,23 @@ export const Route = createFileRoute("/experiencia/$id")({
     };
   },
   component: Detail,
+  notFoundComponent: MissingExperience,
 });
+function MissingExperience() {
+  return (
+    <main className="container missing-experience">
+      <MapPin size={35} />
+      <h1>Este plan se tomó una pausa.</h1>
+      <p>
+        No encontramos esta experiencia. Si era una publicación de prueba, recordá que solo está
+        disponible durante la visita en que la creaste.
+      </p>
+      <Link to="/explorar" className="button button-primary">
+        Explorar experiencias <ArrowRight size={17} />
+      </Link>
+    </main>
+  );
+}
 function Detail() {
   const { id } = Route.useParams();
   const { items, favorites, toggleFavorite } = useSession();
@@ -65,23 +90,10 @@ function Detail() {
   const [confirmed, setConfirmed] = useState(false);
   const [time, setTime] = useState("");
   const mapItems = useMemo(() => (item ? [item] : []), [item]);
-  if (!item)
-    return (
-      <main className="container missing-experience">
-        <MapPin size={35} />
-        <h1>Este plan se tomó una pausa.</h1>
-        <p>
-          No encontramos esta experiencia. Si era una publicación de prueba, recordá que solo está
-          disponible durante la visita en que la creaste.
-        </p>
-        <Link to="/explorar" className="button button-primary">
-          Explorar experiencias <ArrowRight size={17} />
-        </Link>
-      </main>
-    );
+  if (!item) return <MissingExperience />;
   const selectedDate = date || item.date;
-  const available = availableOn(item, selectedDate);
-  const related = items
+  const available = selectedDate >= todayInUruguay() && availableOn(item, selectedDate);
+  const related = upcomingExperiences(items)
     .filter((e) => e.id !== id && (e.location === item.location || e.category === item.category))
     .slice(0, 3);
   const saved = favorites.includes(id);
@@ -268,10 +280,13 @@ function Detail() {
           </div>
           {!available && (
             <p className="unavailable-message" role="status">
-              No hay disponibilidad de demostración en esta fecha.{" "}
-              {item.recurring
-                ? "Probá una fecha entre el 18 de diciembre y el 31 de marzo."
-                : `La experiencia es el ${dateLabel(item.date)}.`}
+              {!item.recurring && item.date < todayInUruguay()
+                ? `Este evento ya pasó: fue el ${dateLabel(item.date)}.`
+                : `No hay disponibilidad de demostración en esta fecha. ${
+                    item.recurring
+                      ? "Probá una fecha desde hoy hasta el 31 de marzo."
+                      : `La experiencia es el ${dateLabel(item.date)}.`
+                  }`}
             </p>
           )}
           <div className="booking-total">
