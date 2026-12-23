@@ -10,13 +10,8 @@ import {
   Heart,
   MapPin,
 } from "lucide-react";
-import {
-  searchSchema,
-  locations,
-  categories,
-  filterExperiences,
-  upcomingExperiences,
-} from "@/lib/catalog";
+import { searchSchema, filterExperiences, upcomingExperiences } from "@/lib/catalog";
+import { useReferenceData } from "@/lib/reference-data";
 import { ExperienceCard } from "@/components/bruma/experience-card";
 import { DatePicker } from "@/components/bruma/search-bar";
 import { useSession } from "@/components/bruma/session";
@@ -45,6 +40,7 @@ export const Route = createFileRoute("/explorar")({
 function Explore() {
   const filters = Route.useSearch();
   const navigate = Route.useNavigate();
+  const { localities, categories } = useReferenceData();
   const { items: allItems, favorites } = useSession();
   const items = useMemo(() => upcomingExperiences(allItems), [allItems]);
   const results = useMemo(
@@ -100,7 +96,7 @@ function Explore() {
               onChange={(e) => update({ location: e.target.value })}
             >
               <option>Todas las localidades</option>
-              {locations.map((x) => (
+              {localities.map(({ name: x }) => (
                 <option key={x}>{x}</option>
               ))}
             </select>
@@ -135,7 +131,7 @@ function Explore() {
             </label>
             <div className="filter-category">
               <span className="field-label">¿Qué te inspira?</span>
-              {categories.map((x) => (
+              {["Todas", ...categories].map((x) => (
                 <label key={x}>
                   <input
                     type="radio"

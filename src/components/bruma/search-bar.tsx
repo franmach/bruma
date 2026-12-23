@@ -5,7 +5,8 @@ import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { locations, categories, dateLabel } from "@/lib/catalog";
+import { dateLabel } from "@/lib/catalog";
+import { useReferenceData } from "@/lib/reference-data";
 export function DatePicker({
   value,
   onChange,
@@ -53,6 +54,7 @@ export function DatePicker({
   );
 }
 export function SearchBar() {
+  const { localities, categories } = useReferenceData();
   const [location, setLocation] = useState("José Ignacio");
   const [category, setCategory] = useState("Todas");
   const [date, setDate] = useState("");
@@ -73,7 +75,7 @@ export function SearchBar() {
         <div className="select-wrap">
           <MapPin size={18} />
           <select id="home-location" value={location} onChange={(e) => setLocation(e.target.value)}>
-            {locations.map((x) => (
+            {localities.map(({ name: x }) => (
               <option key={x}>{x}</option>
             ))}
             <option>Todas las localidades</option>
@@ -90,7 +92,7 @@ export function SearchBar() {
         <div className="select-wrap">
           <Shapes size={18} />
           <select id="home-category" value={category} onChange={(e) => setCategory(e.target.value)}>
-            {categories.map((x) => (
+            {["Todas", ...categories].map((x) => (
               <option key={x} value={x}>
                 {x === "Todas" ? "Todas las experiencias" : x}
               </option>

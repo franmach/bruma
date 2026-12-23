@@ -12,16 +12,9 @@ import {
   X,
   CalendarDays,
 } from "lucide-react";
-import {
-  categories,
-  locations,
-  coordinates,
-  images,
-  priceLabel,
-  dateLabel,
-  type Experience,
-} from "@/lib/catalog";
+import { images, priceLabel, dateLabel, type Experience } from "@/lib/catalog";
 import { validatePublication, validatePhotos, type PublicationInput } from "@/lib/publication";
+import { useReferenceData } from "@/lib/reference-data";
 import { useSession } from "@/components/bruma/session";
 export const Route = createFileRoute("/publicar")({
   head: () => ({
@@ -56,6 +49,7 @@ const initial: PublicationInput = {
   url: "",
 };
 function Publish() {
+  const { localities, categories } = useReferenceData();
   const [form, setForm] = useState<PublicationInput>(initial);
   const [photos, setPhotos] = useState<string[]>([]);
   const [photoError, setPhotoError] = useState("");
@@ -104,7 +98,7 @@ function Publish() {
       return;
     }
     const id = `demo-${crypto.randomUUID().slice(0, 8)}`;
-    const center = coordinates[form.location] ?? coordinates["José Ignacio"]!;
+    const center = localities.find((x) => x.name === form.location) ?? localities[0]!;
     const image = photos[0] ?? images.dining;
     const item: Experience = {
       id,
@@ -125,8 +119,8 @@ function Publish() {
       rating: 5,
       reviews: 0,
       includes: ["Acompañamiento de un anfitrión local", "Una experiencia para descubrir el este"],
-      lat: center[0],
-      lng: center[1],
+      lat: center.lat,
+      lng: center.lng,
       ...(form.url.trim() ? { externalUrl: form.url.trim() } : {}),
     };
     publish(item);
@@ -221,17 +215,15 @@ function Publish() {
               <label className="form-field">
                 Categoría
                 <select value={form.category} onChange={(e) => change("category", e.target.value)}>
-                  {categories
-                    .filter((x) => x !== "Todas")
-                    .map((x) => (
-                      <option key={x}>{x}</option>
-                    ))}
+                  {categories.map((x) => (
+                    <option key={x}>{x}</option>
+                  ))}
                 </select>
               </label>
               <label className="form-field">
                 Localidad
                 <select value={form.location} onChange={(e) => change("location", e.target.value)}>
-                  {locations.map((x) => (
+                  {localities.map(({ name: x }) => (
                     <option key={x}>{x}</option>
                   ))}
                 </select>

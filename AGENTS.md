@@ -31,7 +31,7 @@ use the editor.
 
 ## Project architecture
 - Use TanStack Start file routes with shared presentation components; route search parameters own discovery filters so links and browser navigation reproduce results.
-- Keep the demonstration catalog and booking/publication state client-safe and session-only; this prototype intentionally has no authentication, persistent service, or payments.
+- Keep the demonstration catalog and booking/publication state client-safe and session-only; there is still no authentication or payments. Localities and categories come from Supabase through `src/lib/reference-data.ts`; experiences are next.
 - Load Leaflet dynamically after hydration; browser-only map imports must not enter the SSR module graph.
 
 ## Database: exception to the Lovable block above
