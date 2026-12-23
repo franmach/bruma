@@ -33,3 +33,8 @@ use the editor.
 - Use TanStack Start file routes with shared presentation components; route search parameters own discovery filters so links and browser navigation reproduce results.
 - Keep the demonstration catalog and booking/publication state client-safe and session-only; this prototype intentionally has no authentication, persistent service, or payments.
 - Load Leaflet dynamically after hydration; browser-only map imports must not enter the SSR module graph.
+
+## Database: exception to the Lovable block above
+- The database is our own Supabase project, not Lovable Cloud, and it is not connected to Lovable. Lovable must not create or change tables, and must not enable its own database.
+- Schema changes are SQL files in `supabase/migrations/`, reviewed in a pull request. Never edit a migration that was already applied: add a new one.
+- Every new table needs RLS policies and explicit `grant` statements. Read `docs/DATABASE_SCHEMA.md` first.

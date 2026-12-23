@@ -1,6 +1,15 @@
 import { createFileRoute, ClientOnly } from "@tanstack/react-router";
-import { lazy, Suspense, useMemo } from "react";
-import { LayoutGrid, Map, SlidersHorizontal, X, Search, Heart, MapPin } from "lucide-react";
+import { lazy, Suspense, useMemo, useState } from "react";
+import {
+  ChevronDown,
+  LayoutGrid,
+  Map,
+  SlidersHorizontal,
+  X,
+  Search,
+  Heart,
+  MapPin,
+} from "lucide-react";
 import {
   searchSchema,
   locations,
@@ -42,6 +51,14 @@ function Explore() {
     () => filterExperiences(items, filters, favorites),
     [items, filters, favorites],
   );
+  // En el teléfono solo se ven localidad y fecha. El contador avisa que hay otros filtros puestos.
+  const [moreOpen, setMoreOpen] = useState(false);
+  const hiddenActive = [
+    filters.q,
+    filters.category && filters.category !== "Todas",
+    filters.max !== undefined && filters.max < 5000,
+    filters.saved,
+  ].filter(Boolean).length;
   const update = (patch: Partial<typeof filters>) => {
     void navigate({ to: "/explorar", search: (prev) => ({ ...prev, ...patch }), replace: true });
   };
@@ -77,18 +94,6 @@ function Explore() {
             </button>
           </div>
           <label className="form-field">
-            Buscá una experiencia
-            <div className="input-icon">
-              <Search size={16} />
-              <input
-                aria-label="Buscar por nombre"
-                value={filters.q ?? ""}
-                placeholder="Un lugar, un sabor, un plan…"
-                onChange={(e) => update({ q: e.target.value })}
-              />
-            </div>
-          </label>
-          <label className="form-field">
             Localidad
             <select
               value={filters.location ?? "Todas las localidades"}
@@ -104,54 +109,79 @@ function Explore() {
             <span>Fecha</span>
             <DatePicker value={filters.date ?? ""} onChange={(date) => update({ date })} />
           </div>
-          <div className="filter-category">
-            <span className="field-label">¿Qué te inspira?</span>
-            {categories.map((x) => (
-              <label key={x}>
-                <input
-                  type="radio"
-                  name="category"
-                  checked={(filters.category ?? "Todas") === x}
-                  onChange={() => update({ category: x })}
-                />
-                <span>{x === "Todas" ? "Todas las experiencias" : x}</span>
-                <small>{items.filter((e) => x === "Todas" || e.category === x).length}</small>
-              </label>
-            ))}
-          </div>
-          <label className="form-field price-filter">
-            Precio por persona{" "}
-            <strong>
-              {filters.max === undefined || filters.max >= 5000
-                ? "Todos los precios"
-                : `Hasta $ ${filters.max.toLocaleString("es-UY")}`}
-            </strong>
-            <input
-              type="range"
-              min="0"
-              max="5000"
-              step="100"
-              aria-label="Precio máximo"
-              value={filters.max ?? 5000}
-              onChange={(e) => update({ max: Number(e.target.value) })}
-            />
-            <span className="range-labels">
-              <span>Gratis</span>
-              <span>$ 5.000</span>
-            </span>
-          </label>
           <button
-            className={`saved-filter ${filters.saved ? "selected" : ""}`}
-            aria-pressed={!!filters.saved}
-            onClick={() => update({ saved: !filters.saved })}
+            type="button"
+            className="more-filters-toggle"
+            aria-expanded={moreOpen}
+            aria-controls="more-filters"
+            onClick={() => setMoreOpen(!moreOpen)}
           >
-            <Heart size={16} /> Solo mis favoritos <span>{favorites.length}</span>
+            {moreOpen ? "Ver menos filtros" : "Más filtros"}
+            {hiddenActive > 0 && <span>{hiddenActive}</span>}
+            <ChevronDown size={14} />
           </button>
-          <p className="filter-note">
-            Datos ficticios de demostración.
-            <br />
-            Los precios se expresan en pesos uruguayos (UYU).
-          </p>
+          <div id="more-filters" className={`more-filters ${moreOpen ? "is-open" : ""}`}>
+            <label className="form-field">
+              Buscá una experiencia
+              <div className="input-icon">
+                <Search size={16} />
+                <input
+                  aria-label="Buscar por nombre"
+                  value={filters.q ?? ""}
+                  placeholder="Un lugar, un sabor, un plan…"
+                  onChange={(e) => update({ q: e.target.value })}
+                />
+              </div>
+            </label>
+            <div className="filter-category">
+              <span className="field-label">¿Qué te inspira?</span>
+              {categories.map((x) => (
+                <label key={x}>
+                  <input
+                    type="radio"
+                    name="category"
+                    checked={(filters.category ?? "Todas") === x}
+                    onChange={() => update({ category: x })}
+                  />
+                  <span>{x === "Todas" ? "Todas las experiencias" : x}</span>
+                  <small>{items.filter((e) => x === "Todas" || e.category === x).length}</small>
+                </label>
+              ))}
+            </div>
+            <label className="form-field price-filter">
+              Precio por persona{" "}
+              <strong>
+                {filters.max === undefined || filters.max >= 5000
+                  ? "Todos los precios"
+                  : `Hasta $ ${filters.max.toLocaleString("es-UY")}`}
+              </strong>
+              <input
+                type="range"
+                min="0"
+                max="5000"
+                step="100"
+                aria-label="Precio máximo"
+                value={filters.max ?? 5000}
+                onChange={(e) => update({ max: Number(e.target.value) })}
+              />
+              <span className="range-labels">
+                <span>Gratis</span>
+                <span>$ 5.000</span>
+              </span>
+            </label>
+            <button
+              className={`saved-filter ${filters.saved ? "selected" : ""}`}
+              aria-pressed={!!filters.saved}
+              onClick={() => update({ saved: !filters.saved })}
+            >
+              <Heart size={16} /> Solo mis favoritos <span>{favorites.length}</span>
+            </button>
+            <p className="filter-note">
+              Datos ficticios de demostración.
+              <br />
+              Los precios se expresan en pesos uruguayos (UYU).
+            </p>
+          </div>
         </aside>
         <section className="results-section">
           <div className="results-toolbar">

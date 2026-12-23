@@ -17,14 +17,12 @@ Una tarea pasa a "Hecho" solo cuando se comprobó. Los códigos P remiten a los 
 | Id | Tarea | Resuelve |
 |---|---|---|
 | T12 | Corregir el tope de precio y la búsqueda sin tildes. La hace Francisco, con apoyo | P5, P6 |
-| T14 | Crear y aplicar la primera migración, y repetir las pruebas de permisos | D4 |
 | T15 | Leer las localidades desde la base | R1 |
 
 ## Después
 
 | Id | Tarea | Resuelve |
 |---|---|---|
-| T20 | Rediseñar los filtros en el teléfono | P2, R10 |
 | T21 | Leer experiencias, fotos y fechas desde la base | R1, R3 |
 | T22 | Quitar el catálogo ficticio, los puntajes y la reserva simulada | P1, P11 |
 | T23 | Inicio de sesión y panel interno | R8 |
@@ -55,3 +53,5 @@ Una tarea pasa a "Hecho" solo cuando se comprobó. Los códigos P remiten a los 
 | T10 | Formatear el código en un commit aparte (P13) | Lint sin errores, mismas pruebas y build |
 | T11 | Excluir eventos pasados (P3, R2) | Prueba que fallaba y ahora pasa, y recorrido en navegador |
 | T13 | Tolerar parámetros inválidos y responder 404 (P4, P7) | Ídem. `?max=abc` responde 200 y una ficha falsa, 404 |
+| T20 | Plegar los filtros en el teléfono (P2, R10) | A 390 y 375 px, el primer resultado empieza antes de los 440 px. Antes quedaba fuera de la pantalla |
+| T14 | Crear y aplicar las primeras migraciones | Pruebas de permisos repetidas en `bruma-dev` con cuatro roles. No quedaron datos de prueba |
