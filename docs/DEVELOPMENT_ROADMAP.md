@@ -49,7 +49,7 @@ Si no se cumple, se revisa el producto antes de construir la etapa 6.
 
 **Antes de empezar (Francisco):** crear una cuenta gratuita en [Supabase](https://supabase.com) y un proyecto llamado `bruma-dev`, en la región São Paulo. Guardar la contraseña de la base en un gestor de contraseñas, nunca en el repositorio ni en el chat.
 
-**Adelantado:** los pasos 2, 3 y 5 ya están hechos. En la sesión se repasan leyendo los commits, y Francisco hace el paso 4.
+**Adelantado:** los pasos 2, 3, 5 y 6 ya están hechos. En la sesión se repasan leyendo los commits, y Francisco hace el paso 4.
 
 | Paso | Qué hacemos | Archivos | Concepto a aprender | Comprobación |
 |---|---|---|---|---|
