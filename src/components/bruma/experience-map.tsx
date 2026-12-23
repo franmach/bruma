@@ -4,6 +4,7 @@ import type {} from "leaflet.markercluster";
 import { Link } from "@tanstack/react-router";
 import { MapPin, ArrowUpRight, X, RefreshCw } from "lucide-react";
 import { priceLabel, dateLabel, type Experience } from "@/lib/catalog";
+import { CategoryVisual } from "./category-visual";
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
 import "leaflet.markercluster/dist/MarkerCluster.Default.css";
@@ -82,7 +83,7 @@ export default function ExperienceMap({ items }: { items: Experience[] }) {
         alt: item.name,
         icon: L.divIcon({
           className: "price-marker",
-          html: `<span>${priceLabel(item.price)}</span>`,
+          html: `<span>${priceLabel(item)}</span>`,
           iconSize: [70, 34],
           iconAnchor: [35, 17],
         }),
@@ -129,7 +130,7 @@ export default function ExperienceMap({ items }: { items: Experience[] }) {
       )}
       {selected && (
         <article className="map-preview">
-          <img src={selected.image} alt={selected.name} />
+          <CategoryVisual category={selected.category} />
           <div>
             <button
               className="icon-button map-close"
@@ -141,8 +142,9 @@ export default function ExperienceMap({ items }: { items: Experience[] }) {
             <span className="eyebrow">{selected.location}</span>
             <h3>{selected.name}</h3>
             <p>
-              {selected.recurring ? "Fechas disponibles" : dateLabel(selected.date)} ·{" "}
-              {selected.time} h
+              {selected.dates[0]
+                ? `${dateLabel(selected.dates[0].date)} · ${selected.dates[0].time} h`
+                : "Fecha a coordinar"}
             </p>
             <Link to="/experiencia/$id" params={{ id: selected.id }} className="text-link">
               Ver experiencia <ArrowUpRight size={16} />
@@ -150,7 +152,9 @@ export default function ExperienceMap({ items }: { items: Experience[] }) {
           </div>
         </article>
       )}
-      <span className="map-demo">Ubicaciones aproximadas · Demostración</span>
+      {items.some((x) => x.approximate) && (
+        <span className="map-demo">Algunas ubicaciones son aproximadas</span>
+      )}
     </div>
   );
 }

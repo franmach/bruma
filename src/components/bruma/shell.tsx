@@ -54,10 +54,6 @@ export function Header() {
             <Heart size={19} />
             {favorites.length > 0 && <span>{favorites.length}</span>}
           </Link>
-          <span className="header-divider" />
-          <Link to="/publicar" className="publish-nav">
-            Publicar experiencia <ArrowUpRight size={16} />
-          </Link>
           <button
             className="icon-button menu-toggle"
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
@@ -80,7 +76,6 @@ export function Header() {
           <Link to="/explorar" search={{ category: "Naturaleza" }}>
             Actividades
           </Link>
-          <Link to="/publicar">Publicar una experiencia</Link>
         </nav>
       )}
     </header>
@@ -104,9 +99,6 @@ export function Footer() {
           <Link to="/explorar">
             Explorá la región <ArrowUpRight size={15} />
           </Link>
-          <Link to="/publicar">
-            Para establecimientos <ArrowUpRight size={15} />
-          </Link>
           <span>
             <MapPin size={14} /> Maldonado, Uruguay
           </span>
@@ -114,12 +106,11 @@ export function Footer() {
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} Bruma. Hecho para descubrir.</span>
-        <span>Prototipo de demostración · Sin reservas ni pagos reales</span>
+        <span>Bruma no cobra ni gestiona reservas</span>
       </div>
       <p className="container demo-note">
-        Los establecimientos mencionados son referencias de la región. Eventos, fechas, precios,
-        reseñas y disponibilidad son ficticios; las imágenes son ilustrativas generadas para esta
-        demostración. Bruma no está afiliada a los establecimientos.
+        Confirmá precio, horario y disponibilidad con cada establecimiento antes de ir. Las imágenes
+        de la portada son ilustrativas.
       </p>
     </footer>
   );

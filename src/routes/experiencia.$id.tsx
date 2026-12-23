@@ -1,54 +1,55 @@
 import { createFileRoute, Link, ClientOnly, notFound } from "@tanstack/react-router";
-import { useState, lazy, Suspense, useMemo } from "react";
+import { useState, useEffect, lazy, Suspense, useMemo } from "react";
 import {
   MapPin,
-  Star,
   Heart,
   Share2,
   ArrowLeft,
   Clock,
-  Users,
-  Check,
   ShieldCheck,
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Image as ImageIcon,
   CalendarDays,
-  CheckCircle2,
   Minus,
   Plus,
   ExternalLink,
+  MessageCircle,
+  Phone,
 } from "lucide-react";
 import { toast } from "sonner";
+import { bookingCode, whatsappLink } from "@/lib/booking";
 import {
-  experiences,
-  availableOn,
-  bookingTotal,
   dateLabel,
+  durationLabel,
   priceLabel,
-  todayInUruguay,
-  upcomingExperiences,
+  priceUnit,
   type Experience,
+  type ExperienceDate,
 } from "@/lib/catalog";
+import { getListings, listingsStaleTime } from "@/lib/public-listings";
 import { useSession } from "@/components/bruma/session";
-import { DatePicker } from "@/components/bruma/search-bar";
+import { CategoryVisual } from "@/components/bruma/category-visual";
 import { ExperienceCard } from "@/components/bruma/experience-card";
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 const ExperienceMap = lazy(() => import("@/components/bruma/experience-map"));
 export const Route = createFileRoute("/experiencia/$id")({
-  // notFound() hace que el servidor responda 404. Las publicaciones de prueba ("demo-…") solo
-  // existen en el navegador de quien las creó, así que el servidor no puede saber si son válidas.
-  loader: ({ params }) => {
-    if (!params.id.startsWith("demo-") && !experiences.some((x) => x.id === params.id)) {
-      throw notFound();
-    }
+  loader: async ({ params }) => {
+    const { items, failed } = await getListings();
+    // Si la base no responde, es un error nuestro. Un 404 haría que Google borre la página.
+    if (failed) throw new Error("No se pudo leer la experiencia");
+    const item = items.find((x) => x.id === params.id);
+    if (!item) throw notFound();
+    const related = items
+      .filter(
+        (e) => e.id !== item.id && (e.location === item.location || e.category === item.category),
+      )
+      .slice(0, 3);
+    return { item, related };
   },
-  head: ({ params }) => {
-    const item = experiences.find((x) => x.id === params.id);
+  staleTime: listingsStaleTime,
+  head: ({ loaderData }) => {
+    const item = loaderData?.item;
     const title = item ? `${item.name} · Bruma` : "Descubrí una experiencia · Bruma";
     const description = item
-      ? `${item.venue}, ${item.location}. Descubrí los detalles y probá una reserva de demostración.`
+      ? `${item.venue.name}, ${item.location}. ${item.description.slice(0, 120)}`
       : "Experiencias especiales del este uruguayo.";
     return {
       meta: [
@@ -69,10 +70,7 @@ function MissingExperience() {
     <main className="container missing-experience">
       <MapPin size={35} />
       <h1>Este plan se tomó una pausa.</h1>
-      <p>
-        No encontramos esta experiencia. Si era una publicación de prueba, recordá que solo está
-        disponible durante la visita en que la creaste.
-      </p>
+      <p>No encontramos esta experiencia. Puede que haya terminado o que el enlace esté mal.</p>
       <Link to="/explorar" className="button button-primary">
         Explorar experiencias <ArrowRight size={17} />
       </Link>
@@ -80,24 +78,10 @@ function MissingExperience() {
   );
 }
 function Detail() {
-  const { id } = Route.useParams();
-  const { items, favorites, toggleFavorite } = useSession();
-  const item = items.find((x) => x.id === id);
-  const [gallery, setGallery] = useState<number | null>(null);
-  const [date, setDate] = useState("");
-  const [guests, setGuests] = useState(2);
-  const [booking, setBooking] = useState(false);
-  const [confirmed, setConfirmed] = useState(false);
-  const [time, setTime] = useState("");
-  const mapItems = useMemo(() => (item ? [item] : []), [item]);
-  if (!item) return <MissingExperience />;
-  const selectedDate = date || item.date;
-  const available = selectedDate >= todayInUruguay() && availableOn(item, selectedDate);
-  const related = upcomingExperiences(items)
-    .filter((e) => e.id !== id && (e.location === item.location || e.category === item.category))
-    .slice(0, 3);
-  const saved = favorites.includes(id);
-  const total = bookingTotal(item.price, guests);
+  const { item, related } = Route.useLoaderData();
+  const { favorites, toggleFavorite } = useSession();
+  const mapItems = useMemo(() => [item], [item]);
+  const saved = favorites.includes(item.id);
   return (
     <main className="detail-page container">
       <div className="detail-topline">
@@ -113,16 +97,13 @@ function Detail() {
           </span>
           <h1>{item.name}</h1>
           <p>
-            <MapPin size={14} /> {item.venue} · {item.location}
-            <span>·</span>
-            <Star size={13} fill="currentColor" /> {item.rating}{" "}
-            <small>({item.reviews} reseñas de demostración)</small>
+            <MapPin size={14} /> {item.venue.name} · {item.location}
           </p>
         </div>
         <div className="detail-actions">
           <button
             className="button button-outline"
-            onClick={() => toggleFavorite(id)}
+            onClick={() => toggleFavorite(item.id)}
             aria-pressed={saved}
           >
             <Heart size={16} fill={saved ? "currentColor" : "none"} />
@@ -146,183 +127,73 @@ function Detail() {
           </button>
         </div>
       </div>
-      <div className="detail-gallery">
-        <button
-          className="main-gallery-image"
-          onClick={() => setGallery(0)}
-          aria-label="Abrir fotografía principal"
-        >
-          <img src={item.image} alt={item.name} width="1472" height="1104" fetchPriority="high" />
-        </button>
-        <div className="secondary-gallery">
-          {item.gallery.slice(1, 3).map((src, i) => (
-            <button
-              key={src + i}
-              onClick={() => setGallery(i + 1)}
-              aria-label={`Abrir fotografía ${i + 2}`}
-            >
-              <img src={src} alt={`${item.name}, fotografía ilustrativa ${i + 2}`} loading="lazy" />
-            </button>
-          ))}
-        </div>
-        <button className="gallery-button" onClick={() => setGallery(0)}>
-          <ImageIcon size={15} /> Ver fotografías
-        </button>
+      <div className="detail-visual">
+        <CategoryVisual category={item.category} />
       </div>
       <div className="detail-body">
         <div className="detail-information">
           <div className="experience-facts">
-            <span>
-              <Clock size={19} />
-              {item.duration}
-            </span>
-            <span>
-              <Users size={19} />
-              Hasta {item.capacity} personas
-            </span>
+            {item.durationMin && (
+              <span>
+                <Clock size={19} />
+                {durationLabel(item.durationMin)}
+              </span>
+            )}
             <span>
               <CalendarDays size={19} />
-              {item.recurring ? "Varias fechas" : dateLabel(item.date)}
+              {item.dates[0]
+                ? item.dates.length > 1
+                  ? "Varias fechas"
+                  : `${dateLabel(item.dates[0].date)} · ${item.dates[0].time} h`
+                : "Fecha a coordinar"}
             </span>
           </div>
           <section className="detail-section">
-            <span className="eyebrow">UN MOMENTO PARA DISFRUTAR</span>
             <h2>El plan, en pocas palabras.</h2>
-            <p>{item.description}</p>
-            <p>
-              Esta propuesta es parte de nuestro catálogo de demostración. La fotografía es
-              ilustrativa y no representa necesariamente al establecimiento. Todos los detalles y
-              disponibilidades son ficticios.
-            </p>
+            <p className="detail-description">{item.description}</p>
           </section>
           <section className="detail-section">
-            <h2>¿Qué incluye?</h2>
-            <ul className="includes-list">
-              {item.includes.map((x) => (
-                <li key={x}>
-                  <Check size={17} />
-                  {x}
-                </li>
-              ))}
-            </ul>
-          </section>
-          <section className="detail-section">
-            <h2>Tu anfitrión</h2>
+            <h2>Quién lo ofrece</h2>
             <div className="host-profile">
-              <div>{item.venue.charAt(0)}</div>
+              <div>{item.venue.name.charAt(0)}</div>
               <section>
-                <h3>{item.venue}</h3>
-                <p>Un encuentro con los sabores y paisajes de {item.location}.</p>
-                <span>Establecimiento de referencia · Publicación de demostración</span>
+                <h3>{item.venue.name}</h3>
+                {item.venue.website && (
+                  <a href={item.venue.website} target="_blank" rel="noopener noreferrer">
+                    Página web <ExternalLink size={13} />
+                  </a>
+                )}
+                {item.venue.instagram && (
+                  <a
+                    href={`https://www.instagram.com/${encodeURIComponent(item.venue.instagram)}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    @{item.venue.instagram} <ExternalLink size={13} />
+                  </a>
+                )}
               </section>
             </div>
           </section>
           <section className="detail-section">
-            <h2>Acá empieza la experiencia.</h2>
+            <h2>Dónde es</h2>
             <p className="location-text">
               <MapPin size={15} />
-              {item.location}, Maldonado, Uruguay
+              {[item.venue.address, item.location, "Uruguay"].filter(Boolean).join(", ")}
             </p>
             <ClientOnly fallback={<div className="map-placeholder">Preparando el mapa…</div>}>
               <Suspense fallback={<div className="map-placeholder">Preparando el mapa…</div>}>
                 <ExperienceMap items={mapItems} />
               </Suspense>
             </ClientOnly>
-            <p className="detail-map-note">
-              La ubicación del marcador es aproximada. No constituye la dirección real del
-              establecimiento.
-            </p>
-          </section>
-          <section className="detail-section useful-info">
-            <h2>Antes de ir</h2>
-            <p>
-              Llegá 15 minutos antes. Las actividades al aire libre están sujetas al tiempo. En esta
-              demostración no se aplican cargos, cancelaciones ni reservas reales.
-            </p>
+            {item.approximate && (
+              <p className="detail-map-note">
+                El marcador indica la localidad, no la dirección exacta.
+              </p>
+            )}
           </section>
         </div>
-        <aside className="booking-panel">
-          <span className="eyebrow">TU PRÓXIMO BUEN MOMENTO</span>
-          <div className="booking-price">
-            <b>{priceLabel(item.price)}</b>
-            <span>{item.price === 0 ? "Experiencia sin costo" : "UYU / persona"}</span>
-          </div>
-          <div className="form-field">
-            <span>Elegí tu fecha</span>
-            <DatePicker value={selectedDate} onChange={setDate} />
-          </div>
-          <label className="form-field">
-            Horario
-            <select value={time || item.time} onChange={(e) => setTime(e.target.value)}>
-              <option value={item.time}>{item.time} h</option>
-              {item.recurring && <option value="19:00">19:00 h</option>}
-            </select>
-          </label>
-          <div className="guest-control">
-            <span>Personas</span>
-            <div>
-              <button
-                aria-label="Quitar una persona"
-                disabled={guests <= 1}
-                onClick={() => setGuests(Math.max(1, guests - 1))}
-              >
-                <Minus size={15} />
-              </button>
-              <b>{guests}</b>
-              <button
-                aria-label="Agregar una persona"
-                disabled={guests >= item.capacity}
-                onClick={() => setGuests(Math.min(item.capacity, guests + 1))}
-              >
-                <Plus size={15} />
-              </button>
-            </div>
-          </div>
-          {!available && (
-            <p className="unavailable-message" role="status">
-              {!item.recurring && item.date < todayInUruguay()
-                ? `Este evento ya pasó: fue el ${dateLabel(item.date)}.`
-                : `No hay disponibilidad de demostración en esta fecha. ${
-                    item.recurring
-                      ? "Probá una fecha desde hoy hasta el 31 de marzo."
-                      : `La experiencia es el ${dateLabel(item.date)}.`
-                  }`}
-            </p>
-          )}
-          <div className="booking-total">
-            <span>
-              Total para {guests} {guests === 1 ? "persona" : "personas"}
-            </span>
-            <b>{priceLabel(total)}</b>
-          </div>
-          <button
-            className="button button-primary"
-            disabled={!available}
-            onClick={() => {
-              setConfirmed(false);
-              setBooking(true);
-            }}
-          >
-            Consultar disponibilidad <ArrowRight size={16} />
-          </button>
-          <div className="booking-reassurance">
-            <ShieldCheck size={14} />
-            <span>Reserva simulada. No se realiza ningún cobro.</span>
-          </div>
-          {item.externalUrl && (
-            <a
-              href={item.externalUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-link external-booking"
-            >
-              Sitio del establecimiento <ExternalLink size={14} />
-            </a>
-          )}
-          <p className="booking-note">
-            Fechas y precios ficticios. No contactamos al establecimiento.
-          </p>
-        </aside>
+        <BookingPanel item={item} key={item.id} />
       </div>
       {related.length > 0 && (
         <section className="related-section">
@@ -344,117 +215,115 @@ function Detail() {
           </div>
         </section>
       )}
-      <Dialog
-        open={gallery !== null}
-        onOpenChange={(v) => {
-          if (!v) setGallery(null);
-        }}
-      >
-        <DialogContent className="photo-dialog">
-          <DialogTitle>{item.name}</DialogTitle>
-          <DialogDescription>Fotografías ilustrativas de la experiencia.</DialogDescription>
-          <div className="lightbox">
-            <img
-              src={item.gallery[gallery ?? 0] ?? item.image}
-              alt={`${item.name}, fotografía ${(gallery ?? 0) + 1}`}
-            />
-            <button
-              className="lightbox-prev"
-              aria-label="Fotografía anterior"
-              onClick={() =>
-                setGallery((prev) => ((prev ?? 0) + item.gallery.length - 1) % item.gallery.length)
-              }
-            >
-              <ChevronLeft />
-            </button>
-            <button
-              className="lightbox-next"
-              aria-label="Fotografía siguiente"
-              onClick={() => setGallery((prev) => ((prev ?? 0) + 1) % item.gallery.length)}
-            >
-              <ChevronRight />
-            </button>
-          </div>
-          <span className="gallery-count">
-            {(gallery ?? 0) + 1} / {item.gallery.length}
-          </span>
-        </DialogContent>
-      </Dialog>
-      <Dialog open={booking} onOpenChange={setBooking}>
-        <DialogContent className="booking-dialog">
-          {confirmed ? (
-            <>
-              <CheckCircle2 className="confirmation-icon" size={44} strokeWidth={1.3} />
-              <DialogTitle>¡Ya imaginamos tu próximo recuerdo!</DialogTitle>
-              <DialogDescription>
-                Tu reserva de demostración se completó. No se ha realizado una reserva real, enviado
-                un correo ni cobrado ningún importe.
-              </DialogDescription>
-              <div className="confirmation-summary">
-                <h3>{item.name}</h3>
-                <p>
-                  {dateLabel(selectedDate)} · {time || item.time} h
-                </p>
-                <p>
-                  {guests} personas · {priceLabel(total)} UYU
-                </p>
-                <span>Referencia de prueba: BR-{id.toUpperCase().slice(0, 5)}-27</span>
-              </div>
-              <button className="button button-primary" onClick={() => setBooking(false)}>
-                Seguir descubriendo <ArrowRight size={16} />
-              </button>
-            </>
-          ) : (
-            <>
-              <span className="eyebrow">UN PASO MÁS CERCA</span>
-              <DialogTitle>Probá tu reserva</DialogTitle>
-              <DialogDescription>
-                {item.name} · {dateLabel(selectedDate)} · {time || item.time} h · {guests} personas
-              </DialogDescription>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (available && guests <= item.capacity) setConfirmed(true);
-                }}
-              >
-                <label className="form-field">
-                  Tu nombre
-                  <input
-                    required
-                    name="guest-name"
-                    autoComplete="name"
-                    placeholder="¿Cómo te llamás?"
-                    maxLength={80}
-                  />
-                </label>
-                <label className="form-field">
-                  Tu correo electrónico
-                  <input
-                    required
-                    type="email"
-                    name="guest-email"
-                    autoComplete="email"
-                    placeholder="nombre@ejemplo.com"
-                    maxLength={150}
-                  />
-                </label>
-                <div className="booking-total">
-                  <span>Total simulado</span>
-                  <b>{priceLabel(total)} UYU</b>
-                </div>
-                <label className="demo-consent">
-                  <input type="checkbox" required />
-                  Entiendo que es una prueba y no una reserva real.
-                </label>
-                <button type="submit" className="button button-primary">
-                  Confirmar reserva de prueba <ArrowRight size={16} />
-                </button>
-                <p className="booking-note">Tus datos no se envían ni se guardan.</p>
-              </form>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
     </main>
+  );
+}
+
+const whenLabel = (x: ExperienceDate) => `${dateLabel(x.date)} · ${x.time} h`;
+
+function BookingPanel({ item }: { item: Experience }) {
+  const [selected, setSelected] = useState(0);
+  const [guests, setGuests] = useState(2);
+  // El código sale al azar. Se crea en el navegador para que no difiera del que armó el servidor.
+  const [code, setCode] = useState("");
+  useEffect(() => setCode(bookingCode()), []);
+  const unit = priceUnit(item);
+  const byWhatsapp = item.bookingMethod === "whatsapp";
+  return (
+    <aside className="booking-panel">
+      <span className="eyebrow">TU PRÓXIMO BUEN MOMENTO</span>
+      <div className="booking-price">
+        {item.priceType === "from" && <span>Desde</span>}
+        <b>{priceLabel(item)}</b>
+        {unit && <span>{unit}</span>}
+      </div>
+      {byWhatsapp ? (
+        <>
+          {item.dates.length > 0 && (
+            <label className="form-field">
+              Fecha y hora
+              <select value={selected} onChange={(e) => setSelected(Number(e.target.value))}>
+                {item.dates.map((x, i) => (
+                  <option key={`${x.date} ${x.time}`} value={i}>
+                    {whenLabel(x)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <div className="guest-control">
+            <span>Personas</span>
+            <div>
+              <button
+                aria-label="Quitar una persona"
+                disabled={guests <= 1}
+                onClick={() => setGuests(guests - 1)}
+              >
+                <Minus size={15} />
+              </button>
+              <b>{guests}</b>
+              <button
+                aria-label="Agregar una persona"
+                disabled={guests >= 30}
+                onClick={() => setGuests(guests + 1)}
+              >
+                <Plus size={15} />
+              </button>
+            </div>
+          </div>
+          <a
+            className="button button-primary"
+            href={whatsappLink(item, { when: item.dates[selected] ?? null, guests, code })}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MessageCircle size={16} /> Consultar por WhatsApp
+          </a>
+          <p className="booking-note">
+            Se abre WhatsApp con el mensaje escrito. El establecimiento te confirma el lugar.
+          </p>
+        </>
+      ) : (
+        <>
+          {item.dates.length > 0 && (
+            <div className="booking-dates">
+              <span>Próximas fechas</span>
+              <ul>
+                {item.dates.slice(0, 5).map((x) => (
+                  <li key={`${x.date} ${x.time}`}>{whenLabel(x)}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {item.bookingMethod === "external_link" && item.bookingTarget && (
+            <a
+              className="button button-primary"
+              href={item.bookingTarget}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Reservar en su página <ExternalLink size={16} />
+            </a>
+          )}
+          {item.bookingMethod === "phone" && item.bookingTarget && (
+            <a className="button button-primary" href={`tel:${item.bookingTarget}`}>
+              <Phone size={16} /> Llamar al {item.bookingTarget}
+            </a>
+          )}
+          {item.bookingMethod === "walk_in" && (
+            <p className="booking-walk-in">No hace falta reservar.</p>
+          )}
+        </>
+      )}
+      <div className="booking-reassurance">
+        <ShieldCheck size={14} />
+        <span>
+          Datos verificados el{" "}
+          {new Date(item.verifiedAt).toLocaleDateString("es-UY", {
+            timeZone: "America/Montevideo",
+          })}
+        </span>
+      </div>
+    </aside>
   );
 }

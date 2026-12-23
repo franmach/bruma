@@ -85,3 +85,16 @@ a { color: inherit; text-decoration: none; } button, input, select, textarea { f
   /* Con menos de 16 px, el iPhone acerca la página al tocar un campo. */
   .admin .form-field input, .admin .form-field select, .admin .form-field textarea { font-size: 16px; }
 }
+
+/* Fichas reales */
+.category-visual { display: grid; place-items: center; width: 100%; height: 100%; min-height: 100px; background: var(--secondary); color: var(--earth); }
+.detail-visual { height: 220px; border-radius: 6px; overflow: hidden; }
+.detail-section > p.detail-description { white-space: pre-line; }
+.host-profile a { display: flex; align-items: center; gap: 6px; min-height: 30px; font-size: 12px; }
+.host-profile a:hover { color: var(--earth); }
+.booking-dates { margin-bottom: 20px; font-size: 12px; }
+.booking-dates ul { list-style: none; margin: 8px 0 0; padding: 0; color: var(--muted-foreground); line-height: 2; }
+.booking-panel > .booking-note { margin-top: 14px; }
+.booking-walk-in { font-size: 13px; }
+@media (max-width: 760px) { .detail-visual { height: 150px; } }
+.featured-section .category-visual { background: var(--card); }

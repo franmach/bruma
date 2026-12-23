@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ExplorarRouteImport } from './routes/explorar'
-import { Route as PublicarRouteImport } from './routes/publicar'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminIngresarRouteImport } from './routes/admin_.ingresar'
 import { Route as ExperienciaIdRouteImport } from './routes/experiencia.$id'
@@ -31,11 +30,6 @@ const AdminRoute = AdminRouteImport.update({
 const ExplorarRoute = ExplorarRouteImport.update({
   id: '/explorar',
   path: '/explorar',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PublicarRoute = PublicarRouteImport.update({
-  id: '/publicar',
-  path: '/publicar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -63,7 +57,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/explorar': typeof ExplorarRoute
-  '/publicar': typeof PublicarRoute
   '/admin/ingresar': typeof AdminIngresarRoute
   '/experiencia/$id': typeof ExperienciaIdRoute
   '/admin/': typeof AdminIndexRoute
@@ -72,7 +65,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/explorar': typeof ExplorarRoute
-  '/publicar': typeof PublicarRoute
   '/admin/ingresar': typeof AdminIngresarRoute
   '/experiencia/$id': typeof ExperienciaIdRoute
   '/admin': typeof AdminIndexRoute
@@ -83,7 +75,6 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/explorar': typeof ExplorarRoute
-  '/publicar': typeof PublicarRoute
   '/admin_/ingresar': typeof AdminIngresarRoute
   '/experiencia/$id': typeof ExperienciaIdRoute
   '/admin/': typeof AdminIndexRoute
@@ -95,7 +86,6 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/explorar'
-    | '/publicar'
     | '/admin/ingresar'
     | '/experiencia/$id'
     | '/admin/'
@@ -104,7 +94,6 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/explorar'
-    | '/publicar'
     | '/admin/ingresar'
     | '/experiencia/$id'
     | '/admin'
@@ -114,7 +103,6 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/explorar'
-    | '/publicar'
     | '/admin_/ingresar'
     | '/experiencia/$id'
     | '/admin/'
@@ -125,7 +113,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
   ExplorarRoute: typeof ExplorarRoute
-  PublicarRoute: typeof PublicarRoute
   AdminIngresarRoute: typeof AdminIngresarRoute
   ExperienciaIdRoute: typeof ExperienciaIdRoute
 }
@@ -151,13 +138,6 @@ declare module '@tanstack/react-router' {
       path: '/explorar'
       fullPath: '/explorar'
       preLoaderRoute: typeof ExplorarRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/publicar': {
-      id: '/publicar'
-      path: '/publicar'
-      fullPath: '/publicar'
-      preLoaderRoute: typeof PublicarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -207,7 +187,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
   ExplorarRoute: ExplorarRoute,
-  PublicarRoute: PublicarRoute,
   AdminIngresarRoute: AdminIngresarRoute,
   ExperienciaIdRoute: ExperienciaIdRoute,
 }
