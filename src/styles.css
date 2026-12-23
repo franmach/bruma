@@ -44,3 +44,44 @@ a { color: inherit; text-decoration: none; } button, input, select, textarea { f
   .results-toolbar { margin-bottom: 12px; }
   .active-filters { margin-bottom: 14px; }
 }
+
+/* Panel interno */
+.admin { max-width: 820px; padding-block: 28px 64px; font-size: 14px; }
+.admin h1 { font-family: var(--font-serif); font-size: 32px; line-height: 1.2; }
+.admin-bar, .admin-heading, .admin-list-title, .admin-rule-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.admin-bar { padding-bottom: 14px; margin-bottom: 28px; border-bottom: 1px solid var(--border); font-weight: 500; }
+.admin-heading { margin: 14px 0 24px; }
+.admin .text-button, .admin .button { font-size: 13px; }
+.admin .text-button { min-height: 36px; }
+.admin-login { max-width: 420px; padding-block: 72px; }
+.admin-login > p { color: var(--muted-foreground); margin: 10px 0 28px; }
+.admin-login .button { width: 100%; }
+.admin .form-field { font-size: 13px; gap: 7px; }
+.admin .form-field input, .admin .form-field select, .admin .form-field textarea { background: var(--card); font-size: 14px; min-height: 44px; }
+.admin .form-field small, .admin-note { font-size: 12px; font-weight: 400; line-height: 1.6; color: var(--muted-foreground); }
+.admin-note { margin-bottom: 16px; }
+.admin-error { color: var(--destructive); font-size: 13px; font-weight: 400; line-height: 1.5; margin-block: 4px 12px; }
+.admin .form-field .admin-error { margin-block: 0; }
+.admin .has-error input, .admin .has-error select, .admin .has-error textarea { border-color: var(--destructive); }
+.admin-form fieldset { border: 0; border-top: 1px solid var(--border); margin: 0 0 12px; padding: 24px 0 0; min-width: 0; }
+.admin-form legend { float: left; width: 100%; font-family: var(--font-serif); font-size: 22px; margin-bottom: 18px; padding: 0; }
+.admin-form legend + * { clear: both; }
+.admin-rule { border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-bottom: 14px; }
+.admin-rule-foot { color: var(--muted-foreground); font-size: 12px; }
+.admin-days, .admin-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.admin-days button, .admin-filters button { min-height: 40px; min-width: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 5px; background: transparent; font-size: 13px; }
+.admin-days button[aria-pressed="true"], .admin-filters button[aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.admin-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; }
+.admin-check input { width: 18px; height: 18px; accent-color: var(--primary); }
+.admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 12px; }
+.admin-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.admin-list a { display: grid; gap: 5px; padding: 16px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--muted-foreground); }
+.admin-list b { font-size: 15px; font-weight: 500; color: var(--foreground); overflow-wrap: anywhere; }
+.admin-status { flex-shrink: 0; padding: 4px 9px; border-radius: 4px; background: var(--secondary); color: var(--foreground); font-size: 12px; }
+.admin-status.is-published { background: var(--primary); color: var(--primary-foreground); }
+.admin-empty { padding: 40px 20px; text-align: center; background: var(--secondary); border-radius: 6px; color: var(--muted-foreground); }
+@media (max-width: 760px) {
+  .admin .form-row { grid-template-columns: 1fr; gap: 0; }
+  /* Con menos de 16 px, el iPhone acerca la página al tocar un campo. */
+  .admin .form-field input, .admin .form-field select, .admin .form-field textarea { font-size: 16px; }
+}

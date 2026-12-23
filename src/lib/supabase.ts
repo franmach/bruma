@@ -15,3 +15,11 @@ export function createPublicClient() {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 }
+
+/** Cliente con los permisos de una persona que inició sesión. La base decide qué puede hacer. */
+export function createUserClient(accessToken: string) {
+  return createClient(url, publishableKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+    global: { headers: { Authorization: `Bearer ${accessToken}` } },
+  });
+}
