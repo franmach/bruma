@@ -6,6 +6,8 @@ import { isStale, statusLabels, type ListingStatus } from "@/lib/listing";
 
 export const Route = createFileRoute("/admin/")({
   loader: () => listListings(),
+  // Sin copia guardada: después de guardar o archivar, la lista siempre muestra el estado actual.
+  gcTime: 0,
   component: Listings,
 });
 
