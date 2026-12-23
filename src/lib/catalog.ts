@@ -45,16 +45,6 @@ export const coordinates: Record<string, [number, number]> = {
   Piriápolis: [-34.867, -55.274],
   Garzón: [-34.594, -54.548],
 };
-export const destinationPhotos = [
-  images.coast,
-  images.village,
-  images.sunset,
-  images.sailing,
-  images.coast,
-  images.village,
-  images.sailing,
-  images.vineyard,
-];
 export interface Experience {
   externalUrl?: string;
   id: string;

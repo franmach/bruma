@@ -1,8 +1,14 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createMemoryHistory, createRouter } from "@tanstack/react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { experiences, searchSchema, todayInUruguay, upcomingExperiences } from "@/lib/catalog";
 import { routeTree } from "@/routeTree.gen";
+
+// Estas pruebas no salen a la red: la ruta raíz recibe la copia fija.
+vi.mock("@/lib/reference-data", async (original) => {
+  const real = await original<typeof import("@/lib/reference-data")>();
+  return { ...real, getReferenceData: async () => real.fallbackReferenceData };
+});
 
 const ids = (today: string) => upcomingExperiences(experiences, today).map((e) => e.id);
 

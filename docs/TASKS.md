@@ -17,7 +17,6 @@ Una tarea pasa a "Hecho" solo cuando se comprobó. Los códigos P remiten a los 
 | Id | Tarea | Resuelve |
 |---|---|---|
 | T12 | Corregir el tope de precio y la búsqueda sin tildes. La hace Francisco, con apoyo | P5, P6 |
-| T15 | Leer las localidades desde la base | R1 |
 
 ## Después
 
@@ -55,3 +54,4 @@ Una tarea pasa a "Hecho" solo cuando se comprobó. Los códigos P remiten a los 
 | T13 | Tolerar parámetros inválidos y responder 404 (P4, P7) | Ídem. `?max=abc` responde 200 y una ficha falsa, 404 |
 | T20 | Plegar los filtros en el teléfono (P2, R10) | A 390 y 375 px, el primer resultado empieza antes de los 440 px. Antes quedaba fuera de la pantalla |
 | T14 | Crear y aplicar las primeras migraciones | Pruebas de permisos repetidas en `bruma-dev` con cuatro roles. No quedaron datos de prueba |
+| T15 | Leer localidades y categorías desde la base | Una localidad agregada en `bruma-dev` apareció en la portada sin tocar código, y se borró. Con la base caída, la app usa la copia fija |

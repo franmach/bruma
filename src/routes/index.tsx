@@ -14,9 +14,10 @@ import {
   Compass,
 } from "lucide-react";
 import { useRef } from "react";
-import { images, locations, destinationPhotos, upcomingExperiences } from "@/lib/catalog";
+import { images, upcomingExperiences } from "@/lib/catalog";
 import { SearchBar } from "@/components/bruma/search-bar";
 import { ExperienceCard } from "@/components/bruma/experience-card";
+import { useReferenceData } from "@/lib/reference-data";
 import { useSession } from "@/components/bruma/session";
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -47,7 +48,19 @@ const shortcuts = [
   { name: "Eventos y sunsets", category: "Eventos", icon: Sun },
   { name: "Bienestar", category: "Bienestar", icon: Sparkles },
 ];
+// Foto y frase de cada localidad. Una nueva en la base se muestra igual, con la foto general.
+const destinations: Record<string, { photo: string; tagline: string }> = {
+  "José Ignacio": { photo: images.coast, tagline: "NUESTRO PUNTO DE PARTIDA" },
+  "La Barra": { photo: images.village, tagline: "EL RITMO DE LA COSTA" },
+  Manantiales: { photo: images.sunset, tagline: "ESPÍRITU DE PLAYA" },
+  "Punta del Este": { photo: images.sailing, tagline: "UN CLÁSICO QUE SORPRENDE" },
+  "Punta Ballena": { photo: images.coast, tagline: "DONDE CAE EL SOL" },
+  Maldonado: { photo: images.village, tagline: "HISTORIA Y SABORES" },
+  Piriápolis: { photo: images.sailing, tagline: "ENTRE CERROS Y MAR" },
+  Garzón: { photo: images.vineyard, tagline: "EL CAMPO EN SU ESENCIA" },
+};
 function Home() {
+  const { localities } = useReferenceData();
   const session = useSession();
   const items = upcomingExperiences(session.items);
   const rail = useRef<HTMLDivElement>(null);
@@ -129,7 +142,7 @@ function Home() {
             </div>
           </div>
           <div className="destination-rail" ref={rail}>
-            {locations.map((name, i) => (
+            {localities.map(({ name }) => (
               <Link
                 key={name}
                 to="/explorar"
@@ -137,27 +150,14 @@ function Home() {
                 className="destination-card"
               >
                 <img
-                  src={destinationPhotos[i] ?? images.coast}
+                  src={destinations[name]?.photo ?? images.coast}
                   alt={`Descubrí ${name}`}
                   loading="lazy"
-                  style={{ objectPosition: i === 0 ? "65% center" : "center" }}
+                  style={{ objectPosition: name === "José Ignacio" ? "65% center" : "center" }}
                 />
                 <span className="destination-shade" />
                 <div>
-                  <span>
-                    {i === 0
-                      ? "NUESTRO PUNTO DE PARTIDA"
-                      : [
-                          "",
-                          "EL RITMO DE LA COSTA",
-                          "ESPÍRITU DE PLAYA",
-                          "UN CLÁSICO QUE SORPRENDE",
-                          "DONDE CAE EL SOL",
-                          "HISTORIA Y SABORES",
-                          "ENTRE CERROS Y MAR",
-                          "EL CAMPO EN SU ESENCIA",
-                        ][i]}
-                  </span>
+                  <span>{destinations[name]?.tagline}</span>
                   <h3>{name}</h3>
                 </div>
                 <span className="destination-arrow">

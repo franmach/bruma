@@ -13,6 +13,8 @@ import { Header, Footer } from "@/components/bruma/shell";
 import { SessionProvider } from "@/components/bruma/session";
 import { Toaster } from "@/components/ui/sonner";
 
+import { getReferenceData } from "@/lib/reference-data";
+
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -77,6 +79,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // Cambian muy poco: el navegador las reutiliza durante cinco minutos.
+  loader: () => getReferenceData(),
+  staleTime: 5 * 60_000,
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
