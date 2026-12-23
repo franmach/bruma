@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { Photo } from "@/lib/photos";
 import coast from "@/assets/coast.asset.json";
 import vineyard from "@/assets/vineyard.asset.json";
 import dining from "@/assets/dining.asset.json";
@@ -71,6 +72,8 @@ export interface Experience {
   lng: number;
   /** Sin coordenadas propias se usa el centro de la localidad. */
   approximate: boolean;
+  /** La primera es la portada. */
+  photos: Photo[];
   /** Próximas fechas, en orden. Vacío significa "a coordinar". */
   dates: ExperienceDate[];
 }

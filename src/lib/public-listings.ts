@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { todayInUruguay, type Experience } from "@/lib/catalog";
-import { createPublicClient } from "@/lib/supabase";
+import { createPublicClient, photoUrl } from "@/lib/supabase";
 
 export interface Listings {
   items: Experience[];
@@ -32,6 +32,7 @@ interface Row extends Point {
     website_url: string | null;
     instagram: string | null;
   };
+  experience_photos: { storage_path: string; alt: string; credit: string }[];
   upcoming: { local_date: string; starts_at: string }[];
   scheduled: { id: string }[];
 }
@@ -71,6 +72,11 @@ function toExperience(row: Row): Experience {
     lat: point?.lat ?? row.localities.lat,
     lng: point?.lng ?? row.localities.lng,
     approximate: !point,
+    photos: row.experience_photos.map(({ storage_path, alt, credit }) => ({
+      url: photoUrl(storage_path),
+      alt,
+      credit,
+    })),
     dates: row.upcoming.map((x) => ({
       date: x.local_date,
       time: timeInUruguay.format(new Date(x.starts_at)),
@@ -90,6 +96,7 @@ export async function loadListings(
        price_band, booking_method, booking_target, verified_at, lat, lng,
        categories(name), localities(name, lat, lng),
        venues(name, address, website_url, instagram, lat, lng),
+       experience_photos(storage_path, alt, credit),
        upcoming:occurrences(local_date, starts_at), scheduled:occurrences(id)`,
     )
     // Los permisos ya ocultan los borradores a los visitantes. El filtro lo deja explícito.
@@ -98,6 +105,7 @@ export async function loadListings(
     .gt("upcoming.starts_at", now.toISOString())
     .lte("upcoming.local_date", horizon)
     .order("starts_at", { referencedTable: "upcoming" })
+    .order("sort_order", { referencedTable: "experience_photos" })
     .limit(1, { referencedTable: "scheduled" })
     .order("title")
     .abortSignal(AbortSignal.timeout(5000))

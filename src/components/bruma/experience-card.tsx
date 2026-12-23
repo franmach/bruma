@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Heart, MapPin, CalendarDays } from "lucide-react";
 import { dateLabel, priceLabel, priceUnit, type Experience } from "@/lib/catalog";
-import { CategoryVisual } from "./category-visual";
+import { ExperienceVisual } from "./experience-visual";
 import { useSession } from "./session";
 export function ExperienceCard({ item }: { item: Experience }) {
   const { favorites, toggleFavorite } = useSession();
@@ -11,7 +11,7 @@ export function ExperienceCard({ item }: { item: Experience }) {
     <article className="experience-card">
       <div className="card-photo">
         <Link to="/experiencia/$id" params={{ id: item.id }} aria-label={`Ver ${item.name}`}>
-          <CategoryVisual category={item.category} />
+          <ExperienceVisual item={item} />
         </Link>
         <span className="category-tag">{item.category}</span>
         <button

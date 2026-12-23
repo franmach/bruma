@@ -4,7 +4,7 @@ import type {} from "leaflet.markercluster";
 import { Link } from "@tanstack/react-router";
 import { MapPin, ArrowUpRight, X, RefreshCw } from "lucide-react";
 import { priceLabel, dateLabel, type Experience } from "@/lib/catalog";
-import { CategoryVisual } from "./category-visual";
+import { ExperienceVisual } from "./experience-visual";
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
 import "leaflet.markercluster/dist/MarkerCluster.Default.css";
@@ -130,7 +130,7 @@ export default function ExperienceMap({ items }: { items: Experience[] }) {
       )}
       {selected && (
         <article className="map-preview">
-          <CategoryVisual category={selected.category} />
+          <ExperienceVisual item={selected} />
           <div>
             <button
               className="icon-button map-close"
