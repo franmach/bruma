@@ -125,7 +125,7 @@ Los umbrales son propuestas para decidir, no datos del mercado.
 
 | Hipótesis | Prueba | Seguimos si | Revisamos si |
 |---|---|---|---|
-| Los huéspedes escanean el QR | Un hotel, dos semanas, QR en recepción y habitaciones | Escanea al menos 10 % de las habitaciones ocupadas | Menos de 3 % |
+| Los huéspedes escanean el QR | Un hotel, dos semanas, QR en recepción (y en habitaciones si el hotel lo permite) | Escanea al menos 10 % de las habitaciones ocupadas | Menos de 3 % |
 | Quieren reservar, no solo mirar | Contar solicitudes por visita | Al menos 3 % de las visitas | Menos de 1 % |
 | Los operadores responden a tiempo | 10 operadores con solicitudes reales | 80 % respondidas en 2 horas | Menos de 50 % |
 | Los operadores quieren sumarse | 20 conversaciones | 10 aceptan publicar | Menos de 5 |
