@@ -51,7 +51,7 @@ Una tarea pasa a "Hecho" solo cuando se comprobó. Los códigos P remiten a los 
 |---|---|---|
 | T0 | Auditoría del prototipo | Código leído, 15 pruebas, tipos, lint, build y recorrido en navegador |
 | T0b | Diseño del esquema | Ejecutado con pruebas de fechas y permisos en PostgreSQL embebido |
-| T1 | Crear el proyecto en Supabase | Lo informó Francisco. Falta verificar el acceso |
+| T1 | Crear el proyecto en Supabase | `bruma-dev`, activo en São Paulo y sin tablas, visto por el conector |
 | T10 | Formatear el código en un commit aparte (P13) | Lint sin errores, mismas pruebas y build |
 | T11 | Excluir eventos pasados (P3, R2) | Prueba que fallaba y ahora pasa, y recorrido en navegador |
 | T13 | Tolerar parámetros inválidos y responder 404 (P4, P7) | Ídem. `?max=abc` responde 200 y una ficha falsa, 404 |

@@ -55,6 +55,8 @@ RLS (_Row Level Security_) son reglas de autorización que aplica la propia base
 | Administrador | Todo |
 | Servidor, con clave secreta | Registrar escaneos y toques, y leer los códigos QR |
 
+Hay dos controles, y se necesitan los dos. Los **privilegios** (`grant`) dicen qué operaciones puede intentar cada rol sobre una tabla. **RLS** dice sobre qué filas. En `bruma-dev`, las tablas nuevas nacen sin permiso de lectura para la API, así que sin los `grant` la app recibiría "permission denied" aunque las políticas fueran correctas.
+
 Los visitantes no escriben en `analytics_events`. Lo hace el servidor, para que nadie infle las métricas de un hotel llamando a la API.
 
 ## Qué se probó
@@ -70,8 +72,11 @@ El esquema se ejecutó en un PostgreSQL embebido (PGlite), con datos de prueba:
 | Visitante y usuario común buscan | Ven solo lo publicado, de establecimientos publicados |
 | Visitante y usuario común escriben | Rechazado, o sin filas modificadas |
 | Administrador lee borradores y escribe | Permitido |
+| Visitante consulta códigos QR, métricas o administradores | Rechazado |
+| Servidor registra un escaneo | Permitido |
+| Cualquier rol de la API vacía una tabla con `truncate` | Rechazado |
 
-Falta repetirlo en Supabase, donde los roles y privilegios iniciales son los de la plataforma.
+Falta repetirlo en Supabase. El proyecto `bruma-dev` está activo en São Paulo, con PostgreSQL 17 y sin tablas.
 
 ## SQL
 
@@ -273,6 +278,18 @@ do $$ declare t text; begin
     execute format('create policy admin_todo on %I for all to authenticated using (is_admin()) with check (is_admin())', t);
   end loop;
 end $$;
+
+-- Privilegios. En este proyecto las tablas nuevas no se exponen solas a la API: hay que
+-- permitir cada operación. RLS decide después qué filas alcanza.
+revoke all on all tables in schema public from anon, authenticated, service_role;
+grant select on regions, localities, categories, venues, experiences,
+                experience_photos, occurrences to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated, service_role;
+grant usage on all sequences in schema public to authenticated, service_role;
+
+revoke execute on function expand_rule(uuid), is_admin() from public;
+grant execute on function expand_rule(uuid) to authenticated, service_role;
+grant execute on function is_admin() to authenticated, service_role;
 ```
 
 ## Lo que se agrega después
