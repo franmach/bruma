@@ -14,12 +14,14 @@ import {
   Compass,
 } from "lucide-react";
 import { useRef } from "react";
-import { images, upcomingExperiences } from "@/lib/catalog";
+import { filterExperiences, images } from "@/lib/catalog";
 import { SearchBar } from "@/components/bruma/search-bar";
 import { ExperienceCard } from "@/components/bruma/experience-card";
 import { useReferenceData } from "@/lib/reference-data";
-import { useSession } from "@/components/bruma/session";
+import { getListings, listingsStaleTime } from "@/lib/public-listings";
 export const Route = createFileRoute("/")({
+  loader: () => getListings(),
+  staleTime: listingsStaleTime,
   head: () => ({
     meta: [
       { title: "Bruma · Descubrí el este, a tu ritmo" },
@@ -61,13 +63,11 @@ const destinations: Record<string, { photo: string; tagline: string }> = {
 };
 function Home() {
   const { localities } = useReferenceData();
-  const session = useSession();
-  const items = upcomingExperiences(session.items);
+  const { items } = Route.useLoaderData();
   const rail = useRef<HTMLDivElement>(null);
-  const upcoming = items
-    .filter((e) => !e.recurring)
-    .sort((a, b) => a.date.localeCompare(b.date))
-    .slice(0, 3);
+  const sorted = filterExperiences(items, {});
+  const events = sorted.filter((e) => e.kind === "event").slice(0, 3);
+  const activities = sorted.filter((e) => e.kind === "activity").slice(0, 3);
   return (
     <main>
       <section className="hero">
@@ -167,63 +167,51 @@ function Home() {
             ))}
           </div>
         </section>
-        <section className="events-section">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">AGENDÁ UN BUEN MOMENTO</span>
-              <h2>
-                Próximos eventos<span className="heading-dot">.</span>
-              </h2>
-              <p>Lo que está por pasar, y no te querés perder.</p>
+        {events.length > 0 && (
+          <section className="events-section">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">AGENDÁ UN BUEN MOMENTO</span>
+                <h2>
+                  Próximos eventos<span className="heading-dot">.</span>
+                </h2>
+                <p>Lo que está por pasar, y no te querés perder.</p>
+              </div>
+              <Link className="text-link" to="/explorar" search={{ category: "Eventos" }}>
+                Ver todos los eventos <ArrowRight size={17} />
+              </Link>
             </div>
-            <Link className="text-link" to="/explorar" search={{ category: "Eventos" }}>
-              Ver todos los eventos <ArrowRight size={17} />
-            </Link>
-          </div>
-          <div className="experience-grid">
-            {upcoming.map((e) => (
-              <ExperienceCard item={e} key={e.id} event />
-            ))}
-          </div>
-        </section>
-      </div>
-      <section className="featured-section">
-        <div className="container">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">SELECCIONADAS PARA VOS</span>
-              <h2>
-                Experiencias que dejan huella<span className="heading-dot">.</span>
-              </h2>
-              <p>Lugares especiales. Anfitriones locales. Recuerdos para siempre.</p>
-            </div>
-            <Link className="text-link" to="/explorar">
-              Explorar todas <ArrowRight size={17} />
-            </Link>
-          </div>
-          <div className="experience-grid">
-            {items
-              .filter((e) => e.featured)
-              .slice(0, 3)
-              .map((e) => (
+            <div className="experience-grid">
+              {events.map((e) => (
                 <ExperienceCard item={e} key={e.id} />
               ))}
+            </div>
+          </section>
+        )}
+      </div>
+      {activities.length > 0 && (
+        <section className="featured-section">
+          <div className="container">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">PARA HACER EN LA REGIÓN</span>
+                <h2>
+                  Experiencias que dejan huella<span className="heading-dot">.</span>
+                </h2>
+                <p>Lugares especiales. Anfitriones locales. Recuerdos para siempre.</p>
+              </div>
+              <Link className="text-link" to="/explorar">
+                Explorar todas <ArrowRight size={17} />
+              </Link>
+            </div>
+            <div className="experience-grid">
+              {activities.map((e) => (
+                <ExperienceCard item={e} key={e.id} />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
-      <section className="host-banner container">
-        <div className="host-icon">
-          <Sun size={39} strokeWidth={1} />
-        </div>
-        <div>
-          <span className="eyebrow">EL ESTE SE VIVE ENTRE TODOS</span>
-          <h2>Tu experiencia merece ser descubierta.</h2>
-          <p>¿Tenés un restaurante, una bodega o un plan especial? Sumate a Bruma.</p>
-        </div>
-        <Link to="/publicar" className="button button-outline">
-          Publicar mi experiencia <ArrowUpRight size={17} />
-        </Link>
-      </section>
+        </section>
+      )}
     </main>
   );
 }

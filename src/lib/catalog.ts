@@ -45,313 +45,50 @@ export const coordinates: Record<string, [number, number]> = {
   Piriápolis: [-34.867, -55.274],
   Garzón: [-34.594, -54.548],
 };
-export interface Experience {
-  externalUrl?: string;
-  id: string;
-  name: string;
-  venue: string;
-  category: string;
-  location: string;
-  image: string;
-  gallery: string[];
-  price: number;
+export interface ExperienceDate {
   date: string;
   time: string;
-  duration: string;
-  rating: number;
-  reviews: number;
-  capacity: number;
-  recurring: boolean;
-  featured: boolean;
+}
+/** Una ficha publicada, como la usa el sitio. El id es el slug: aparece en la dirección. */
+export interface Experience {
+  id: string;
+  name: string;
+  kind: "event" | "activity";
   description: string;
-  includes: string[];
+  category: string;
+  location: string;
+  venue: { name: string; address: string | null; website: string | null; instagram: string | null };
+  durationMin: number | null;
+  priceType: "free" | "per_person" | "per_group" | "from" | "on_request";
+  priceAmount: number | null;
+  currency: "UYU" | "USD" | null;
+  /** De 0 (gratis) a 4. Es null cuando el precio es a consultar y no se sabe. */
+  priceBand: number | null;
+  bookingMethod: "external_link" | "whatsapp" | "phone" | "walk_in";
+  bookingTarget: string | null;
+  verifiedAt: string;
   lat: number;
   lng: number;
+  /** Sin coordenadas propias se usa el centro de la localidad. */
+  approximate: boolean;
+  /** Próximas fechas, en orden. Vacío significa "a coordinar". */
+  dates: ExperienceDate[];
 }
-const records: Array<
-  [string, string, string, string, string, keyof typeof images, number, string, string, boolean]
-> = [
-  [
-    "garzon",
-    "Entre viñedos y sabores",
-    "Bodega Garzón",
-    "Bodegas",
-    "Garzón",
-    "vineyard",
-    2400,
-    "2027-01-05",
-    "16:00",
-    true,
-  ],
-  [
-    "marismo",
-    "Una cena bajo las estrellas",
-    "Marismo",
-    "Gastronomía",
-    "José Ignacio",
-    "dining",
-    3200,
-    "2027-01-05",
-    "20:30",
-    true,
-  ],
-  [
-    "sunset",
-    "Sunset frente al mar",
-    "La Huella · experiencia demo",
-    "Eventos",
-    "José Ignacio",
-    "sunset",
-    1800,
-    "2026-12-19",
-    "18:30",
-    false,
-  ],
-  [
-    "farm",
-    "De la huerta a la mesa",
-    "Cruz del Sur Farm",
-    "Gastronomía",
-    "José Ignacio",
-    "dining",
-    2100,
-    "2027-01-05",
-    "13:00",
-    true,
-  ],
-  [
-    "cabalgata",
-    "A caballo, entre dunas y mar",
-    "Senderos del Este",
-    "Naturaleza",
-    "José Ignacio",
-    "horses",
-    1600,
-    "2027-01-05",
-    "17:00",
-    true,
-  ],
-  [
-    "velero",
-    "El horizonte desde un velero",
-    "Navegá Punta",
-    "Náutica",
-    "Punta del Este",
-    "sailing",
-    2800,
-    "2027-01-05",
-    "15:00",
-    true,
-  ],
-  [
-    "jazz",
-    "Una noche de jazz en La Barra",
-    "Patio de La Barra",
-    "Eventos",
-    "La Barra",
-    "dining",
-    950,
-    "2026-12-20",
-    "21:00",
-    false,
-  ],
-  [
-    "bikini",
-    "Tardes lentas en Bikini",
-    "Bikini Beach Club",
-    "Eventos",
-    "Manantiales",
-    "sunset",
-    1200,
-    "2026-12-21",
-    "18:00",
-    false,
-  ],
-  [
-    "ballena",
-    "El atardecer de Punta Ballena",
-    "Miradores del Este",
-    "Naturaleza",
-    "Punta Ballena",
-    "coast",
-    0,
-    "2027-01-05",
-    "18:30",
-    true,
-  ],
-  [
-    "piriapolis",
-    "Cerro, bosque y costa",
-    "Caminos de Piriápolis",
-    "Naturaleza",
-    "Piriápolis",
-    "village",
-    850,
-    "2027-01-05",
-    "09:00",
-    true,
-  ],
-  [
-    "maldonado",
-    "Sabores del mercado local",
-    "Mesa de Maldonado",
-    "Gastronomía",
-    "Maldonado",
-    "dining",
-    1400,
-    "2027-01-05",
-    "12:30",
-    true,
-  ],
-  [
-    "oliva",
-    "El secreto de los olivares",
-    "Olivares de Garzón",
-    "Bodegas",
-    "Garzón",
-    "vineyard",
-    1700,
-    "2027-01-05",
-    "11:00",
-    true,
-  ],
-  [
-    "surf",
-    "Tu primera ola",
-    "Escuela de Mar",
-    "Náutica",
-    "Manantiales",
-    "sailing",
-    1500,
-    "2027-01-05",
-    "10:00",
-    true,
-  ],
-  [
-    "yoga",
-    "Respirar junto al océano",
-    "Calma José Ignacio",
-    "Bienestar",
-    "José Ignacio",
-    "coast",
-    700,
-    "2027-01-05",
-    "08:00",
-    true,
-  ],
-  [
-    "arte",
-    "Arte y vino en el pueblo",
-    "Galería del Pueblo",
-    "Eventos",
-    "Garzón",
-    "village",
-    1100,
-    "2027-01-05",
-    "19:00",
-    false,
-  ],
-  [
-    "isla",
-    "Una escapada a Isla Gorriti",
-    "Navegá Punta",
-    "Náutica",
-    "Punta del Este",
-    "sailing",
-    1900,
-    "2027-01-05",
-    "11:00",
-    true,
-  ],
-  [
-    "barra",
-    "Cocina de estación en La Barra",
-    "Casa del Río",
-    "Gastronomía",
-    "La Barra",
-    "dining",
-    2300,
-    "2027-01-05",
-    "20:00",
-    true,
-  ],
-  [
-    "retiro",
-    "Una pausa entre los pinos",
-    "Refugio del Bosque",
-    "Bienestar",
-    "Punta Ballena",
-    "village",
-    2000,
-    "2027-01-05",
-    "09:30",
-    true,
-  ],
-];
-const descriptions: Record<string, string> = {
-  Bodegas:
-    "Un recorrido sin apuro por los aromas y paisajes de la región. Conocé el proceso de elaboración, descubrí sabores locales y disfrutá una degustación guiada, en un entorno que invita a quedarse un poco más.",
-  Gastronomía:
-    "Hay lugares que se descubren a través de sus sabores. Una propuesta de cocina de estación, ingredientes de productores locales y una mesa compartida con la esencia del este uruguayo. Una experiencia para disfrutar con todos los sentidos.",
-  Eventos:
-    "Cuando baja el sol, comienza otro ritmo. Música, encuentros y un entorno especial se unen en una experiencia para compartir, brindar y crear esos recuerdos que hacen único un viaje.",
-  Naturaleza:
-    "Salí de la rutina y conectá con el lado más natural de la costa. Un paseo acompañado por guías locales, paisajes abiertos y el sonido del océano. No necesitás experiencia previa, solo ganas de descubrir.",
-  Náutica:
-    "La costa tiene otra perspectiva desde el agua. Disfrutá una aventura acompañada por un equipo local, con todo el equipamiento incluido y tiempo para contemplar el horizonte. La salida está sujeta a condiciones del tiempo.",
-  Bienestar:
-    "Un momento para bajar el ritmo y volver a vos. Una experiencia guiada en un entorno natural, pensada para todos los niveles y acompañada por el aire del océano.",
-};
-export const experiences: Experience[] = records.map((r, i) => {
-  const [id, name, venue, category, location, photo, price, date, time, recurring] = r;
-  const center = coordinates[location] ?? [-34.834, -54.638];
-  return {
-    id,
-    name,
-    venue,
-    category,
-    location,
-    image: images[photo],
-    gallery: [
-      images[photo],
-      images[photo === "vineyard" ? "village" : "coast"],
-      images[photo === "dining" ? "sunset" : "dining"],
-    ],
-    price,
-    date,
-    time,
-    recurring,
-    duration: category === "Eventos" ? "3 horas" : "2 horas",
-    rating: i % 3 === 0 ? 4.9 : 4.8,
-    reviews: 12 + i * 7,
-    capacity: 8,
-    featured: i < 6,
-    description: descriptions[category] ?? "",
-    includes: [
-      "Acompañamiento de un anfitrión local",
-      "Todo lo necesario para la experiencia",
-      "Un encuentro con la esencia de la región",
-    ],
-    lat: center[0] + ((i % 3) - 1) * 0.008,
-    lng: center[1] + ((i % 4) - 1) * 0.009,
-  };
-});
 // La URL la puede escribir cualquiera. Con .catch(undefined), un valor inválido se ignora
 // en lugar de romper la página.
 export const searchSchema = z.object({
   location: z.string().optional().catch(undefined),
   category: z.string().optional().catch(undefined),
   date: z.iso.date().optional().catch(undefined),
-  max: z.number().optional().catch(undefined),
+  level: z.number().int().min(0).max(4).optional().catch(undefined),
   sort: z.string().optional().catch(undefined),
   view: z.string().optional().catch(undefined),
   saved: z.boolean().optional().catch(undefined),
   q: z.string().optional().catch(undefined),
 });
 export type DiscoveryFilters = z.infer<typeof searchSchema>;
-const season = { from: "2026-12-18", until: "2027-03-31" };
 export function availableOn(e: Experience, date: string) {
-  return !date || (e.recurring && date >= season.from && date <= season.until) || e.date === date;
+  return !date || e.dates.some((x) => x.date === date);
 }
 /** Fecha de hoy en Uruguay, como "2026-12-23". El servidor corre en UTC, tres horas adelantado. */
 export function todayInUruguay(now = new Date()) {
@@ -361,10 +98,6 @@ export function todayInUruguay(now = new Date()) {
     month: "2-digit",
     day: "2-digit",
   }).format(now);
-}
-/** Quita lo que ya pasó. Las fechas "AAAA-MM-DD" se pueden comparar como texto. */
-export function upcomingExperiences(items: Experience[], today = todayInUruguay()) {
-  return items.filter((e) => (e.recurring ? season.until : e.date) >= today);
 }
 export function filterExperiences(
   items: Experience[],
@@ -378,22 +111,25 @@ export function filterExperiences(
         e.location === filters.location) &&
       (!filters.category || filters.category === "Todas" || e.category === filters.category) &&
       availableOn(e, filters.date ?? "") &&
-      (filters.max === undefined || e.price <= Math.max(0, filters.max)) &&
+      (filters.level === undefined || (e.priceBand !== null && e.priceBand <= filters.level)) &&
       (!filters.saved || favorites.includes(e.id)) &&
       (!filters.q ||
-        `${e.name} ${e.venue} ${e.location}`
+        `${e.name} ${e.venue.name} ${e.location}`
           .toLocaleLowerCase("es")
           .includes(filters.q.toLocaleLowerCase("es"))),
   );
   return selected.sort((a, b) =>
     filters.sort === "precio"
-      ? a.price - b.price
+      ? (a.priceBand ?? 9) - (b.priceBand ?? 9)
       : filters.sort === "distancia"
         ? distanceKm(a) - distanceKm(b)
-        : filters.sort === "popularidad"
-          ? b.reviews - a.reviews
-          : a.date.localeCompare(b.date) || a.time.localeCompare(b.time),
+        : nextDateKey(a).localeCompare(nextDateKey(b)),
   );
+}
+/** Para ordenar por fecha. Las que se coordinan van al final. */
+function nextDateKey(e: Experience) {
+  const next = e.dates[0];
+  return next ? `${next.date} ${next.time}` : "9999";
 }
 export function distanceKm(e: Experience) {
   const center = coordinates["José Ignacio"]!;
@@ -405,8 +141,19 @@ export function distanceKm(e: Experience) {
       Math.sin(((e.lng - center[1]) * rad) / 2) ** 2;
   return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
-export function priceLabel(value: number) {
-  return value === 0 ? "Gratis" : `$ ${value.toLocaleString("es-UY")}`;
+export function priceLabel(e: Experience) {
+  if (e.priceType === "free") return "Gratis";
+  if (e.priceAmount === null) return "A consultar";
+  return `${e.currency === "USD" ? "USD" : "$"} ${e.priceAmount.toLocaleString("es-UY")}`;
+}
+export function priceUnit(e: Experience) {
+  if (e.priceAmount === null) return "";
+  return e.priceType === "per_person" ? "/ persona" : e.priceType === "per_group" ? "/ grupo" : "";
+}
+export function durationLabel(minutes: number) {
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return [hours && `${hours} h`, rest && `${rest} min`].filter(Boolean).join(" ");
 }
 export function dateLabel(date: string, short = false) {
   if (!date) return "Cualquier fecha";
@@ -414,7 +161,4 @@ export function dateLabel(date: string, short = false) {
   return Number.isNaN(value.getTime())
     ? "Cualquier fecha"
     : value.toLocaleDateString("es-UY", { day: "numeric", month: short ? "short" : "long" });
-}
-export function bookingTotal(price: number, guests: number) {
-  return price * Math.max(1, Math.min(8, Math.floor(guests)));
 }

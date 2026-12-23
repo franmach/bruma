@@ -33,7 +33,7 @@ Resultado de las comprobaciones: las 15 pruebas pasan, los tipos no tienen error
 
 ### Problemas encontrados
 
-Cada uno se reprodujo ejecutando la app o el código, salvo los marcados como "lectura".
+Cada uno se reprodujo ejecutando la app o el código, salvo los marcados como "lectura". La tabla describe la auditoría inicial. Ya están resueltos P1, P2, P3, P4, P5, P7, P11 y P13.
 
 | Id | Problema | Impacto | Dónde |
 |---|---|---|---|
@@ -169,3 +169,13 @@ En USD, sin dominio, impuestos ni horas de trabajo.
 | `src/lib/admin-session.server.ts` | Sesión en cookies `httpOnly`, que el JavaScript de la página no puede leer |
 
 El permiso se controla en tres lugares: la ruta (comodidad), la función de servidor y RLS en la base. El último es el que protege aunque alguien llame a la API directamente.
+
+## Catálogo público
+
+`src/lib/public-listings.ts` lee en el servidor todas las fichas publicadas con sus fechas de los próximos 180 días. La búsqueda filtra esa lista en el navegador, así que la lista y el mapa comparten el mismo resultado.
+
+- **Alcanza para el MVP.** Con cientos de fichas conviene pasar el filtro por fecha a la base.
+- Una ficha que tuvo fechas y ya no tiene próximas deja de mostrarse. Una actividad sin ningún horario se muestra como "Fecha a coordinar", pero no aparece al buscar por fecha.
+- Si la base no responde, la portada sigue visible, la búsqueda avisa y la ficha responde 500. Un 404 haría que los buscadores borren la página.
+- El precio se filtra por nivel, porque hay precios en pesos y en dólares.
+- Mientras una ficha no tenga foto con permiso, se muestra el ícono de su categoría. Una imagen ilustrativa parecería una foto del lugar.

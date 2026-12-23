@@ -31,7 +31,7 @@ export function DatePicker({
         <Calendar
           mode="single"
           locale={es}
-          defaultMonth={selected ?? new Date("2027-01-05T12:00:00")}
+          defaultMonth={selected ?? new Date()}
           {...(selected && !Number.isNaN(selected.getTime()) ? { selected } : {})}
           onSelect={(date) => {
             onChange(date ? format(date, "yyyy-MM-dd") : "");
@@ -48,7 +48,6 @@ export function DatePicker({
         >
           Cualquier fecha
         </button>
-        <p className="calendar-hint">Demo: experiencias del 18 dic. al 31 mar.</p>
       </PopoverContent>
     </Popover>
   );

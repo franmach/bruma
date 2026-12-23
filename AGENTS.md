@@ -31,7 +31,7 @@ use the editor.
 
 ## Project architecture
 - Use TanStack Start file routes with shared presentation components; route search parameters own discovery filters so links and browser navigation reproduce results.
-- Keep the demonstration catalog and booking/publication state client-safe and session-only; there are no payments and no visitor accounts. Only the internal panel at `/admin` has sign-in (`src/lib/admin.ts`); every server function there must check the admin itself. Localities and categories come from Supabase through `src/lib/reference-data.ts`; experiences are next.
+- Published listings come from Supabase through `src/lib/public-listings.ts`; localities and categories through `src/lib/reference-data.ts`. Never add sample listings, ratings or reviews, and never show an illustrative photo as if it were the venue. There are no payments and no visitor accounts. Only the internal panel at `/admin` has sign-in (`src/lib/admin.ts`); every server function there must check the admin itself.
 - Load Leaflet dynamically after hydration; browser-only map imports must not enter the SSR module graph.
 
 ## Database: exception to the Lovable block above

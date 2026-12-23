@@ -1,4 +1,4 @@
-import { createFileRoute, ClientOnly } from "@tanstack/react-router";
+import { createFileRoute, ClientOnly, useRouter } from "@tanstack/react-router";
 import { lazy, Suspense, useMemo, useState } from "react";
 import {
   ChevronDown,
@@ -10,7 +10,8 @@ import {
   Heart,
   MapPin,
 } from "lucide-react";
-import { searchSchema, filterExperiences, upcomingExperiences } from "@/lib/catalog";
+import { searchSchema, filterExperiences } from "@/lib/catalog";
+import { getListings, listingsStaleTime } from "@/lib/public-listings";
 import { useReferenceData } from "@/lib/reference-data";
 import { ExperienceCard } from "@/components/bruma/experience-card";
 import { DatePicker } from "@/components/bruma/search-bar";
@@ -18,6 +19,8 @@ import { useSession } from "@/components/bruma/session";
 const ExperienceMap = lazy(() => import("@/components/bruma/experience-map"));
 export const Route = createFileRoute("/explorar")({
   validateSearch: searchSchema,
+  loader: () => getListings(),
+  staleTime: listingsStaleTime,
   head: () => ({
     meta: [
       { title: "Explorá experiencias · Bruma" },
@@ -40,9 +43,10 @@ export const Route = createFileRoute("/explorar")({
 function Explore() {
   const filters = Route.useSearch();
   const navigate = Route.useNavigate();
+  const router = useRouter();
   const { localities, categories } = useReferenceData();
-  const { items: allItems, favorites } = useSession();
-  const items = useMemo(() => upcomingExperiences(allItems), [allItems]);
+  const { items, failed } = Route.useLoaderData();
+  const { favorites } = useSession();
   const results = useMemo(
     () => filterExperiences(items, filters, favorites),
     [items, filters, favorites],
@@ -52,7 +56,7 @@ function Explore() {
   const hiddenActive = [
     filters.q,
     filters.category && filters.category !== "Todas",
-    filters.max !== undefined && filters.max < 5000,
+    filters.level !== undefined,
     filters.saved,
   ].filter(Boolean).length;
   const update = (patch: Partial<typeof filters>) => {
@@ -145,25 +149,19 @@ function Explore() {
               ))}
             </div>
             <label className="form-field price-filter">
-              Precio por persona{" "}
-              <strong>
-                {filters.max === undefined || filters.max >= 5000
-                  ? "Todos los precios"
-                  : `Hasta $ ${filters.max.toLocaleString("es-UY")}`}
-              </strong>
-              <input
-                type="range"
-                min="0"
-                max="5000"
-                step="100"
-                aria-label="Precio máximo"
-                value={filters.max ?? 5000}
-                onChange={(e) => update({ max: Number(e.target.value) })}
-              />
-              <span className="range-labels">
-                <span>Gratis</span>
-                <span>$ 5.000</span>
-              </span>
+              Nivel de precio
+              <select
+                value={filters.level ?? ""}
+                onChange={(e) =>
+                  update({ level: e.target.value ? Number(e.target.value) : undefined })
+                }
+              >
+                <option value="">Todos los precios</option>
+                <option value="0">Gratis</option>
+                <option value="1">Económico</option>
+                <option value="2">Hasta precio medio</option>
+                <option value="3">Hasta precio alto</option>
+              </select>
             </label>
             <button
               className={`saved-filter ${filters.saved ? "selected" : ""}`}
@@ -172,17 +170,13 @@ function Explore() {
             >
               <Heart size={16} /> Solo mis favoritos <span>{favorites.length}</span>
             </button>
-            <p className="filter-note">
-              Datos ficticios de demostración.
-              <br />
-              Los precios se expresan en pesos uruguayos (UYU).
-            </p>
           </div>
         </aside>
         <section className="results-section">
           <div className="results-toolbar">
             <span aria-live="polite">
-              <b>{results.length}</b> experiencias para descubrir
+              <b>{results.length}</b> {results.length === 1 ? "experiencia" : "experiencias"} para
+              descubrir
             </span>
             <div className="results-controls">
               <select
@@ -191,7 +185,6 @@ function Explore() {
                 onChange={(e) => update({ sort: e.target.value })}
               >
                 <option value="fecha">Por fecha</option>
-                <option value="popularidad">Por popularidad</option>
                 <option value="distancia">Distancia desde José Ignacio</option>
                 <option value="precio">Menor precio</option>
               </select>
@@ -248,17 +241,34 @@ function Explore() {
           {results.length === 0 ? (
             <div className="empty-state">
               <MapPin size={35} strokeWidth={1} />
-              <h2>Hay otros caminos por descubrir.</h2>
+              <h2>
+                {failed
+                  ? "No pudimos cargar las experiencias."
+                  : items.length
+                    ? "Hay otros caminos por descubrir."
+                    : "Estamos sumando las primeras experiencias."}
+              </h2>
               <p>
-                No encontramos experiencias con esta combinación. Probá otra fecha o ampliá tu
-                búsqueda.
+                {failed
+                  ? "Es un problema nuestro. Probá de nuevo en un momento."
+                  : items.length
+                    ? "No encontramos experiencias con esta combinación. Probá otra fecha o ampliá tu búsqueda."
+                    : "Volvé pronto para encontrar tu próximo plan."}
               </p>
-              <button
-                className="button button-primary"
-                onClick={() => void navigate({ to: "/explorar", search: {} })}
-              >
-                Ver todas las experiencias
-              </button>
+              {failed ? (
+                <button className="button button-primary" onClick={() => void router.invalidate()}>
+                  Volver a intentar
+                </button>
+              ) : (
+                items.length > 0 && (
+                  <button
+                    className="button button-primary"
+                    onClick={() => void navigate({ to: "/explorar", search: {} })}
+                  >
+                    Ver todas las experiencias
+                  </button>
+                )
+              )}
             </div>
           ) : filters.view === "mapa" ? (
             <ClientOnly fallback={<div className="map-placeholder">Preparando el mapa…</div>}>
@@ -269,7 +279,7 @@ function Explore() {
           ) : (
             <div className="explore-grid">
               {results.map((e) => (
-                <ExperienceCard item={e} key={e.id} event={!e.recurring} />
+                <ExperienceCard item={e} key={e.id} />
               ))}
             </div>
           )}

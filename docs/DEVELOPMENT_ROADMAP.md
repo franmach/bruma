@@ -56,7 +56,7 @@ Si no se cumple, se revisa el producto antes de construir la etapa 6.
 | 1 | Correr la app y seguir un filtro desde el clic hasta el resultado | `explorar.tsx`, `catalog.ts` | Componentes, estado y URL como fuente de verdad | Francisco explica qué pasa al cambiar la localidad |
 | 2 | Formatear el código en un commit separado | Todo `src` | Separar cambios de forma y de fondo | El lint queda sin errores |
 | 3 | Escribir una prueba que falle por P3, eventos pasados, y corregirla | `catalog.ts`, `discovery.test.ts` | Primero la prueba, después el arreglo | La prueba falla antes y pasa después |
-| 4 | Francisco corrige P5 y P6 con el mismo método | Los mismos | Práctica con apoyo | Dos pruebas nuevas en verde |
+| 4 | Francisco corrige P6 con el mismo método. P5 desapareció al pasar a niveles de precio | Los mismos | Práctica con apoyo | Una prueba nueva en verde |
 | 5 | Corregir P4 y P7 | `catalog.ts`, `experiencia.$id.tsx` | Validar lo que llega de afuera. Códigos HTTP | `?max=abc` abre la página. Una ficha falsa da 404 |
 | 6 | Crear la primera migración y aplicarla | `supabase/migrations/` | Migraciones: el historial de cambios de la base | Se repiten las pruebas de permisos en Supabase |
 | 7 | Leer las localidades desde la base | `src/lib/`, `explorar.tsx` | Función de servidor, equivalente a un endpoint | Cambiar un nombre en la base se ve en la app |
