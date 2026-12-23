@@ -102,3 +102,13 @@ El número es la versión con que Supabase registró cada migración. Si coincid
 | Contenido traducido | `experience_translations` (experiencia, idioma, título, descripción) |
 
 No se usa PostGIS. Para cientos de puntos alcanza con latitud y longitud. Se incorpora si aparecen búsquedas geográficas sobre miles de fichas.
+
+## Guardar una ficha: `save_listing`
+
+El panel guarda el establecimiento, la experiencia y sus horarios con una sola llamada a la función `save_listing(jsonb)`. Es una transacción: si un dato falla, no queda nada a medias.
+
+- Corre con los permisos de quien la llama (`security invoker`), así que RLS sigue decidiendo. No es una puerta trasera.
+- Conserva los horarios que no cambiaron, con sus fechas canceladas, y vuelve a generar las demás.
+- Una fecha suelta se guarda como una regla que empieza y termina el mismo día.
+- El `slug` no cambia al editar, para no romper enlaces compartidos.
+- Para publicar, la base exige verificación y fuente. Un evento necesita además una fecha futura.

@@ -155,3 +155,17 @@ En USD, sin dominio, impuestos ni horas de trabajo.
 | El proveedor del mapa corta el servicio | Cambiar una variable de entorno |
 | Lovable y nosotros editamos lo mismo a la vez | Una sola parte por vez. Lovable trabaja sobre `main` y nosotros con pull requests |
 | Los datos envejecen | `verified_at` obligatorio y una lista de fichas vencidas en el panel |
+
+## Panel interno
+
+`/admin` permite cargar, editar, publicar y archivar fichas. Entran solo los usuarios de la tabla `admins`.
+
+| Archivo | Qué hace |
+|---|---|
+| `src/routes/admin*.tsx` | Pantallas: ingreso, lista y ficha |
+| `src/components/bruma/listing-editor.tsx` | Formulario |
+| `src/lib/listing.ts` | Reglas de validación, compartidas por el navegador y el servidor |
+| `src/lib/admin.ts` | Funciones de servidor. Cada una comprueba el permiso |
+| `src/lib/admin-session.server.ts` | Sesión en cookies `httpOnly`, que el JavaScript de la página no puede leer |
+
+El permiso se controla en tres lugares: la ruta (comodidad), la función de servidor y RLS en la base. El último es el que protege aunque alguien llame a la API directamente.

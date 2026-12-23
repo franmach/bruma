@@ -24,7 +24,6 @@ Una tarea pasa a "Hecho" solo cuando se comprobó. Los códigos P remiten a los 
 |---|---|---|
 | T21 | Leer experiencias, fotos y fechas desde la base | R1, R3 |
 | T22 | Quitar el catálogo ficticio, los puntajes y la reserva simulada | P1, P11 |
-| T23 | Inicio de sesión y panel interno | R8 |
 | T24 | Guardar favoritos en el teléfono | R7 |
 | T25 | Pasar el mapa a MapLibre y corregir los grupos | P9, P12, R5 |
 | T26 | Llevar las fotos a Supabase Storage | P8 |
@@ -55,3 +54,4 @@ Una tarea pasa a "Hecho" solo cuando se comprobó. Los códigos P remiten a los 
 | T20 | Plegar los filtros en el teléfono (P2, R10) | A 390 y 375 px, el primer resultado empieza antes de los 440 px. Antes quedaba fuera de la pantalla |
 | T14 | Crear y aplicar las primeras migraciones | Pruebas de permisos repetidas en `bruma-dev` con cuatro roles. No quedaron datos de prueba |
 | T15 | Leer localidades y categorías desde la base | Una localidad agregada en `bruma-dev` apareció en la portada sin tocar código, y se borró. Con la base caída, la app usa la copia fija |
+| T23 | Inicio de sesión y panel interno en `/admin` (R8) | Recorrido en navegador a 390 px contra `bruma-dev`: crear, editar, publicar y archivar. Un usuario sin permiso no entra, y la API le rechaza crear y editar. Falta probarlo desplegado |
