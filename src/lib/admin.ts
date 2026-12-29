@@ -19,7 +19,8 @@ import {
   type ListingStatus,
   type VenueOption,
 } from "@/lib/listing";
-import { createPublicClient } from "@/lib/supabase";
+import type { AdminPhoto } from "@/lib/photos";
+import { createPublicClient, photoUrl } from "@/lib/supabase";
 
 // Todas las funciones del panel corren en el servidor. Cada una comprueba el permiso por su
 // cuenta: ocultar una pantalla no protege nada, porque cualquiera puede llamar a la función.
@@ -98,6 +99,7 @@ interface ExperienceRecord {
   localities: { slug: string };
   categories: { slug: string };
   venues: VenueOption;
+  experience_photos: { id: string; storage_path: string; alt: string; credit: string }[];
   schedule_rules: {
     weekdays: number[];
     start_time: string;
@@ -156,20 +158,27 @@ export const getListingEditor = createServerFn({ method: "GET" })
             .from("experiences")
             .select(
               `*, localities(slug), categories(slug), venues(${venueColumns}),
-               schedule_rules(weekdays, start_time, valid_from, valid_until)`,
+               schedule_rules(weekdays, start_time, valid_from, valid_until),
+               experience_photos(id, storage_path, alt, credit)`,
             )
             .eq("id", id)
             .order("valid_from", { referencedTable: "schedule_rules" })
+            .order("sort_order", { referencedTable: "experience_photos" })
             .maybeSingle()
         : { data: null, error: null },
     ]);
     const error = localities.error ?? categories.error ?? venues.error ?? record.error;
     if (error) throw new Error("No se pudo leer la ficha", { cause: error });
+    const listing = record.data as unknown as ExperienceRecord | null;
+    const photos: AdminPhoto[] = (listing?.experience_photos ?? []).map(
+      ({ storage_path, ...photo }) => ({ ...photo, url: photoUrl(storage_path) }),
+    );
     return {
+      photos,
       localities: localities.data as Option[],
       categories: categories.data as Option[],
       venues: venues.data as VenueOption[],
-      listing: record.data ? toForm(record.data as unknown as ExperienceRecord) : null,
+      listing: listing && toForm(listing),
     };
   });
 

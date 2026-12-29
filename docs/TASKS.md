@@ -24,7 +24,7 @@ Una tarea pasa a "Hecho" solo cuando se comprobó. Los códigos P remiten a los 
 |---|---|---|
 | T24 | Guardar favoritos en el teléfono | R7 |
 | T25 | Pasar el mapa a MapLibre y corregir los grupos | P9, P12, R5 |
-| T26 | Llevar las fotos a Supabase Storage | P8 |
+| T26b | Llevar a Supabase Storage las 7 imágenes de portada que siguen en Lovable | P8 |
 | T27 | Rutas `/q/:codigo` y `/ir/:id`, y métricas | R4, R6, R9 |
 | T28 | Calcular distancias desde el hotel o la localidad elegida | P10 |
 | T29 | Interfaz en inglés | R11 |
@@ -55,3 +55,4 @@ Una tarea pasa a "Hecho" solo cuando se comprobó. Los códigos P remiten a los 
 | T23 | Inicio de sesión y panel interno en `/admin` (R8) | Recorrido en navegador a 390 px contra `bruma-dev`: crear, editar, publicar y archivar. Un usuario sin permiso no entra, y la API le rechaza crear y editar. Falta probarlo desplegado |
 | T21 | Leer experiencias y fechas desde la base (R1, R2). Las fotos quedan en T26 | Recorrido a 390 y 1280 px con una copia local de la base y seis fichas de prueba: borradores, fichas terminadas y fechas canceladas no aparecen, y el mapa muestra las mismas que la lista |
 | T22 | Quitar el catálogo ficticio, los puntajes, la reserva y la publicación simuladas (P1, P5, P11) | Ídem. El mensaje de WhatsApp lleva experiencia, fecha, personas y código. Falta registrar el toque (T27) |
+| T26 | Subir fotos desde el panel y mostrarlas en el sitio (R3) | Subir, elegir portada y quitar, en navegador, con PostgreSQL local y un reemplazo simple de Storage. En `bruma-dev` se comprobó que solo un administrador puede subir. Falta la primera subida real |
