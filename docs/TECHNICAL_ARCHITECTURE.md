@@ -68,7 +68,7 @@ Teléfono del turista ── QR ──► /q/abc1
                                   ▼
              TanStack Start en Cloudflare Workers
              ├── páginas públicas (renderizadas en servidor)
-             ├── /ir/:id  registra el toque y redirige a reservar
+             ├── /api/evento  registra fichas vistas y toques en reservar
              └── /admin   panel interno
                                   │
                                   ▼
@@ -144,7 +144,7 @@ En USD, sin dominio, impuestos ni horas de trabajo.
 
 - Permisos por fila (RLS) activos en todas las tablas. Las reglas propuestas ya se probaron, ver [DATABASE_SCHEMA](DATABASE_SCHEMA.md#permisos).
 - La clave secreta de Supabase vive solo en el servidor. **Este repositorio es público**: ninguna contraseña, clave secreta ni dato personal puede entrar.
-- Los enlaces de reserva aceptan solo `http` y `https`. La redirección `/ir/:id` lee el destino de la base, nunca de la URL.
+- Los enlaces de reserva aceptan solo `http` y `https`. El destino del botón de reserva sale de la base, nunca de la URL.
 - Los códigos QR apuntan a `/q/:codigo`, no a una página fija. Así un QR ya impreso puede cambiar de destino.
 
 ## 7. Riesgos técnicos
@@ -189,3 +189,14 @@ Se guardan en Supabase Storage, en el espacio `fotos`. Cualquiera puede ver una 
 3. `experience_photos` guarda la dirección, la descripción y quién la autorizó. Ese crédito es obligatorio y se muestra en la ficha.
 
 Cada ficha admite 8 fotos. La primera es la portada.
+
+## QR y medición
+
+1. El QR abre `/q/codigo`. El servidor registra el escaneo, recuerda el código durante un día y lleva a la búsqueda en la localidad del hotel.
+2. Al abrir una ficha o tocar en reservar, el navegador avisa a `/api/evento` con `sendBeacon`, que termina de enviarse aunque el teléfono salte a WhatsApp.
+3. `/admin/numeros` muestra escaneos, visitas, fichas vistas y toques por QR, y los códigos de las consultas por WhatsApp.
+
+- **Sin datos personales.** Una visita es un número al azar que vence en un día.
+- **No cuentan** las vistas previas de WhatsApp ni los buscadores.
+- **El botón de reserva va directo al establecimiento.** Se descartó pasar por `/ir/:id`: si la medición o la base fallan, reservar sigue funcionando.
+- Los QR se descargan desde `/admin/hoteles`. Antes de imprimirlos hay que tener dominio y configurar `VITE_SITE_URL`.
