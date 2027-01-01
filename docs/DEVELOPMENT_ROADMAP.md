@@ -19,7 +19,7 @@ Se reordenan las diez originales: lo que valida con turistas va primero, y lo qu
 | **0. Auditoría** | Estos documentos | Hecha |
 | **1. Base sana** | Errores del prototipo corregidos y proyecto Supabase creado | P2 a P7 tienen prueba que falla antes y pasa después. El esquema corre en Supabase |
 | **2. Catálogo real** | La app lee de la base. Panel interno para cargar fichas | Se carga una ficha desde un teléfono y aparece en la búsqueda sin tocar código |
-| **3. QR y medición** | `/q/:codigo`, `/ir/:id` y métricas | Un recorrido con un QR impreso queda registrado completo |
+| **3. QR y medición** | `/q/:codigo` y métricas | Un recorrido con un QR impreso queda registrado completo |
 | **4. Piloto** | Dominio, despliegue, mapa nuevo, inglés y 30 fichas verificadas | Un hotel tiene los QR colocados |
 | **5. Decidir** | Revisión de resultados después de Carnaval | Se elige qué sigue con datos |
 | **6. Establecimientos** | Cuentas, publicación propia y moderación | Un establecimiento publica un evento sin ayuda |

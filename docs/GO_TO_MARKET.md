@@ -60,14 +60,14 @@ Los datos disponibles son limitados. Un estudio de 7,4 millones de escaneos en 5
 
 1. **Prometer algo concreto.** "¿Qué hacer hoy en José Ignacio?" funciona mejor que "Descubrí Bruma".
 2. **Ubicarlo donde surge la pregunta:** mesa de luz, recepción, desayuno y tarjeta de la llave.
-3. **Usar un código distinto por ubicación** (`?h=hotel&p=habitacion`), para saber cuál sirve.
+3. **Usar un código distinto por ubicación** (uno por lugar, desde `/admin/hoteles`), para saber cuál sirve.
 4. **Dar a recepción un enlace para enviar por WhatsApp.** Puede rendir más que el papel.
 5. **Mostrar resultados sin pedir registro** ni aviso previo a pantalla completa.
 
 **Si solo se permite en recepción.** El piloto sirve igual, pero mide otra cosa: qué pasa cuando alguien pregunta y el personal ofrece el código. Hacen falta tres cambios:
 
 - Anotar cuántos huéspedes preguntan qué hacer y calcular escaneos ÷ preguntas. El escaneo sobre estadías se registra, pero no se compara con la meta del 10 %, que supone QR en habitaciones.
-- Colocar el código donde se vea sin preguntar (mostrador y zona de espera) y con `p=recepcion`.
+- Colocar el código donde se vea sin preguntar (mostrador y zona de espera) y con su propio código.
 - No proyectar el resultado a otros hoteles. Depende de quién atiende y de cuánto lo recomienda.
 
 La recepción también es un espacio del hotel, así que hace falta la misma autorización por escrito.

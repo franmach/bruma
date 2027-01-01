@@ -53,11 +53,11 @@ RLS (_Row Level Security_) son reglas de autorización que aplica la propia base
 | Visitante | Leer localidades, categorías y lo publicado |
 | Usuario con sesión, no administrador | Lo mismo que un visitante |
 | Administrador | Todo |
-| Servidor, con clave secreta | Registrar escaneos y toques, y leer los códigos QR |
+| Cualquiera, por `scan_qr` y `track_event` | Registrar un escaneo, una ficha vista o un toque. No puede leer nada de eso |
 
 Hay dos controles, y se necesitan los dos. Los **privilegios** (`grant`) dicen qué operaciones puede intentar cada rol sobre una tabla. **RLS** dice sobre qué filas. En `bruma-dev`, las tablas nuevas nacen sin permiso de lectura para la API, así que sin los `grant` la app recibiría "permission denied" aunque las políticas fueran correctas.
 
-Los visitantes no escriben en `analytics_events`. Lo hace el servidor, para que nadie infle las métricas de un hotel llamando a la API.
+Los visitantes no leen ni escriben en `analytics_events`. Solo pueden llamar a dos funciones que registran un evento válido. Alguien podría repetir llamadas para inflar un número, igual que abriendo muchas veces el mismo QR. Se aceptó porque evita guardar una clave secreta en el servidor, y las visitas distintas dejan ver el abuso.
 
 ## Qué se probó
 

@@ -26,6 +26,7 @@ import {
   type ExperienceDate,
 } from "@/lib/catalog";
 import { getListings, listingsStaleTime } from "@/lib/public-listings";
+import { track } from "@/lib/tracking";
 import { useSession } from "@/components/bruma/session";
 import { ExperienceVisual } from "@/components/bruma/experience-visual";
 import { ExperienceCard } from "@/components/bruma/experience-card";
@@ -83,6 +84,8 @@ function Detail() {
   const { favorites, toggleFavorite } = useSession();
   const mapItems = useMemo(() => [item], [item]);
   const saved = favorites.includes(item.id);
+  // Se avisa desde el navegador, así no cuentan los robots que solo leen el HTML.
+  useEffect(() => track({ type: "experience_view", slug: item.id }), [item.id]);
   return (
     <main className="detail-page container">
       <div className="detail-topline">
@@ -241,6 +244,7 @@ function BookingPanel({ item }: { item: Experience }) {
   const [code, setCode] = useState("");
   useEffect(() => setCode(bookingCode()), []);
   const unit = priceUnit(item);
+  const trackClick = () => track({ type: "booking_click", slug: item.id });
   const byWhatsapp = item.bookingMethod === "whatsapp";
   return (
     <aside className="booking-panel">
@@ -289,6 +293,9 @@ function BookingPanel({ item }: { item: Experience }) {
             href={whatsappLink(item, { when: item.dates[selected] ?? null, guests, code })}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              track({ type: "booking_click", slug: item.id, ...(code ? { code } : {}) })
+            }
           >
             <MessageCircle size={16} /> Consultar por WhatsApp
           </a>
@@ -312,6 +319,7 @@ function BookingPanel({ item }: { item: Experience }) {
             <a
               className="button button-primary"
               href={item.bookingTarget}
+              onClick={trackClick}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -319,7 +327,11 @@ function BookingPanel({ item }: { item: Experience }) {
             </a>
           )}
           {item.bookingMethod === "phone" && item.bookingTarget && (
-            <a className="button button-primary" href={`tel:${item.bookingTarget}`}>
+            <a
+              className="button button-primary"
+              href={`tel:${item.bookingTarget}`}
+              onClick={trackClick}
+            >
               <Phone size={16} /> Llamar al {item.bookingTarget}
             </a>
           )}

@@ -13,8 +13,12 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ExplorarRouteImport } from './routes/explorar'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminHotelesRouteImport } from './routes/admin.hoteles'
+import { Route as AdminNumerosRouteImport } from './routes/admin.numeros'
 import { Route as AdminIngresarRouteImport } from './routes/admin_.ingresar'
+import { Route as ApiEventoRouteImport } from './routes/api.evento'
 import { Route as ExperienciaIdRouteImport } from './routes/experiencia.$id'
+import { Route as QCodigoRouteImport } from './routes/q.$codigo'
 import { Route as AdminFichaIdRouteImport } from './routes/admin.ficha.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -37,14 +41,34 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminHotelesRoute = AdminHotelesRouteImport.update({
+  id: '/hoteles',
+  path: '/hoteles',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminNumerosRoute = AdminNumerosRouteImport.update({
+  id: '/numeros',
+  path: '/numeros',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminIngresarRoute = AdminIngresarRouteImport.update({
   id: '/admin_/ingresar',
   path: '/admin/ingresar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiEventoRoute = ApiEventoRouteImport.update({
+  id: '/api/evento',
+  path: '/api/evento',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExperienciaIdRoute = ExperienciaIdRouteImport.update({
   id: '/experiencia/$id',
   path: '/experiencia/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QCodigoRoute = QCodigoRouteImport.update({
+  id: '/q/$codigo',
+  path: '/q/$codigo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminFichaIdRoute = AdminFichaIdRouteImport.update({
@@ -57,16 +81,24 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/explorar': typeof ExplorarRoute
+  '/admin/hoteles': typeof AdminHotelesRoute
+  '/admin/numeros': typeof AdminNumerosRoute
   '/admin/ingresar': typeof AdminIngresarRoute
+  '/api/evento': typeof ApiEventoRoute
   '/experiencia/$id': typeof ExperienciaIdRoute
+  '/q/$codigo': typeof QCodigoRoute
   '/admin/': typeof AdminIndexRoute
   '/admin/ficha/$id': typeof AdminFichaIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/explorar': typeof ExplorarRoute
+  '/admin/hoteles': typeof AdminHotelesRoute
+  '/admin/numeros': typeof AdminNumerosRoute
   '/admin/ingresar': typeof AdminIngresarRoute
+  '/api/evento': typeof ApiEventoRoute
   '/experiencia/$id': typeof ExperienciaIdRoute
+  '/q/$codigo': typeof QCodigoRoute
   '/admin': typeof AdminIndexRoute
   '/admin/ficha/$id': typeof AdminFichaIdRoute
 }
@@ -75,8 +107,12 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/explorar': typeof ExplorarRoute
+  '/admin/hoteles': typeof AdminHotelesRoute
+  '/admin/numeros': typeof AdminNumerosRoute
   '/admin_/ingresar': typeof AdminIngresarRoute
+  '/api/evento': typeof ApiEventoRoute
   '/experiencia/$id': typeof ExperienciaIdRoute
+  '/q/$codigo': typeof QCodigoRoute
   '/admin/': typeof AdminIndexRoute
   '/admin/ficha/$id': typeof AdminFichaIdRoute
 }
@@ -86,16 +122,24 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/explorar'
+    | '/admin/hoteles'
+    | '/admin/numeros'
     | '/admin/ingresar'
+    | '/api/evento'
     | '/experiencia/$id'
+    | '/q/$codigo'
     | '/admin/'
     | '/admin/ficha/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/explorar'
+    | '/admin/hoteles'
+    | '/admin/numeros'
     | '/admin/ingresar'
+    | '/api/evento'
     | '/experiencia/$id'
+    | '/q/$codigo'
     | '/admin'
     | '/admin/ficha/$id'
   id:
@@ -103,8 +147,12 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/explorar'
+    | '/admin/hoteles'
+    | '/admin/numeros'
     | '/admin_/ingresar'
+    | '/api/evento'
     | '/experiencia/$id'
+    | '/q/$codigo'
     | '/admin/'
     | '/admin/ficha/$id'
   fileRoutesById: FileRoutesById
@@ -114,7 +162,9 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   ExplorarRoute: typeof ExplorarRoute
   AdminIngresarRoute: typeof AdminIngresarRoute
+  ApiEventoRoute: typeof ApiEventoRoute
   ExperienciaIdRoute: typeof ExperienciaIdRoute
+  QCodigoRoute: typeof QCodigoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -147,6 +197,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/hoteles': {
+      id: '/admin/hoteles'
+      path: '/hoteles'
+      fullPath: '/admin/hoteles'
+      preLoaderRoute: typeof AdminHotelesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/numeros': {
+      id: '/admin/numeros'
+      path: '/numeros'
+      fullPath: '/admin/numeros'
+      preLoaderRoute: typeof AdminNumerosRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin_/ingresar': {
       id: '/admin_/ingresar'
       path: '/admin/ingresar'
@@ -154,11 +218,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIngresarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/evento': {
+      id: '/api/evento'
+      path: '/api/evento'
+      fullPath: '/api/evento'
+      preLoaderRoute: typeof ApiEventoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/experiencia/$id': {
       id: '/experiencia/$id'
       path: '/experiencia/$id'
       fullPath: '/experiencia/$id'
       preLoaderRoute: typeof ExperienciaIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/q/$codigo': {
+      id: '/q/$codigo'
+      path: '/q/$codigo'
+      fullPath: '/q/$codigo'
+      preLoaderRoute: typeof QCodigoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/ficha/$id': {
@@ -172,11 +250,15 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
+  AdminHotelesRoute: typeof AdminHotelesRoute
+  AdminNumerosRoute: typeof AdminNumerosRoute
   AdminIndexRoute: typeof AdminIndexRoute
   AdminFichaIdRoute: typeof AdminFichaIdRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminHotelesRoute: AdminHotelesRoute,
+  AdminNumerosRoute: AdminNumerosRoute,
   AdminIndexRoute: AdminIndexRoute,
   AdminFichaIdRoute: AdminFichaIdRoute,
 }
@@ -188,7 +270,9 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRouteWithChildren,
   ExplorarRoute: ExplorarRoute,
   AdminIngresarRoute: AdminIngresarRoute,
+  ApiEventoRoute: ApiEventoRoute,
   ExperienciaIdRoute: ExperienciaIdRoute,
+  QCodigoRoute: QCodigoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

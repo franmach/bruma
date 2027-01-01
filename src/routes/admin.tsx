@@ -18,7 +18,13 @@ function AdminLayout() {
   return (
     <main className="container admin">
       <div className="admin-bar">
-        <Link to="/admin">Panel de Bruma</Link>
+        <nav aria-label="Panel">
+          <Link to="/admin" activeOptions={{ exact: true }}>
+            Fichas
+          </Link>
+          <Link to="/admin/hoteles">Hoteles y QR</Link>
+          <Link to="/admin/numeros">Números</Link>
+        </nav>
         <button
           type="button"
           className="text-button"
